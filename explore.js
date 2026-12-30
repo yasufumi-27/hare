@@ -1,0 +1,183 @@
+const q = document.querySelector("#find input");
+const cards = [...document.querySelectorAll("article")];
+const prefs = [...document.querySelectorAll("main button")].sort(
+  (a, b) => a.dataset.i - b.dataset.i,
+);
+const themes = [...document.querySelectorAll("nav button")];
+const count = document.querySelector("#count");
+const results = document.querySelector("#results");
+const groups = document.querySelector("#groups");
+let start = 0;
+for (const [label, end] of [
+  ["北海道・東北", 7],
+  ["関東", 14],
+  ["中部", 23],
+  ["近畿", 30],
+  ["中国", 35],
+  ["四国", 39],
+  ["九州・沖縄", 47],
+]) {
+  const group = document.createElement("details");
+  group.name = "region";
+  group.innerHTML = "<summary>" + label + "</summary><div></div>";
+  for (const b of prefs.slice(start, end))
+    group.lastChild.append(b.cloneNode(true));
+  groups.append(group);
+  start = end;
+}
+const buttons = [
+  ...document.querySelectorAll("main button,#groups button,nav button"),
+];
+function show(test, active) {
+  for (const b of buttons) {
+    const on =
+      b === active ||
+      (active?.dataset.i != null && b.dataset.i === active.dataset.i);
+    b.classList.toggle("on", on);
+    b.setAttribute("aria-pressed", on);
+  }
+  let n = 0;
+  cards.forEach((card, i) => {
+    card.hidden = !test(card, i);
+    if (!card.hidden) n++;
+  });
+  count.textContent = n
+    ? n + " 件のデート候補"
+    : "見つかりませんでした。別の言葉で検索してみてください。";
+}
+function reveal() {
+  results.tabIndex = -1;
+  results.focus({ preventScroll: true });
+  results.scrollIntoView({ block: "start" });
+}
+buttons.forEach(
+  (b) =>
+    (b.onclick = () => {
+      const id = b.dataset.i;
+      if (id === "12") {
+        location.href = "Tokyo.html";
+        return;
+      }
+      if (+id >= 7 && +id <= 13) {
+        location.href = "Kanto.html?pref=" + (+id + 1);
+        return;
+      }
+      q.value = "";
+      document.querySelector("#find button").textContent = "検索";
+      const t = b.textContent;
+      const j =
+        t === "おまかせ" ? Math.floor(Math.random() * cards.length) : id;
+      show(
+        (card, i) =>
+          j != null
+            ? i == j
+            : t === "全国" ||
+              card.querySelector("small").textContent.endsWith(t),
+        b,
+      );
+      reveal();
+    }),
+);
+q.oninput = () => {
+  const term = q.value.trim().normalize("NFKC").toLowerCase();
+  show(
+    (card) => card.textContent.normalize("NFKC").toLowerCase().includes(term),
+    term ? null : themes[0],
+  );
+  document.querySelector("#find button").textContent = term
+    ? cards.filter((c) => !c.hidden).length + "件"
+    : "検索";
+};
+document.querySelector("#find").onsubmit = (e) => {
+  e.preventDefault();
+  q.blur();
+  reveal();
+};
+show(() => true, themes[0]);
+const switcher = document.querySelector("#switch");
+switcher.onclick = () => {
+  const mapped = switcher.closest("section").classList.toggle("mapped");
+  switcher.textContent = mapped ? "地域一覧" : "地図表示";
+  switcher.setAttribute("aria-pressed", mapped);
+  if (mapped) {
+    const map = document.querySelector("main");
+    map.scrollLeft = map.scrollWidth - map.clientWidth;
+  }
+};
+
+// The wheel and the list share the same 47 destinations.
+const drum = document.querySelector("#drum");
+const strip = document.querySelector("#strip");
+const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+const serial = document.querySelector("#serial");
+const destination = document.querySelector("#destination");
+const memo = document.querySelector("#memo");
+const go = document.querySelector("#go");
+let cursor = 18;
+function selectPlace(index, animate = true) {
+  const dir = Math.sign(index - cursor);
+  cursor = ((index % cards.length) + cards.length) % cards.length;
+  const item = cards[cursor];
+  const pref = prefs[cursor].textContent;
+  const spot = item.querySelector("h2").textContent;
+  strip.textContent = pref;
+  serial.textContent = String(cursor + 1).padStart(2, "0") + " / 47";
+  destination.textContent = spot;
+  memo.textContent = item.querySelector("h2 + p").textContent;
+  go.href = item.querySelector("a[target]").href;
+  go.setAttribute("aria-label", spot + "をGoogleマップで開く");
+  drum.setAttribute("aria-valuenow", cursor + 1);
+  drum.setAttribute("aria-valuetext", pref);
+  if (animate && !reduced.matches) {
+    strip.animate(
+      [
+        { transform: "translateX(" + dir * 40 + "%)", opacity: 0 },
+        { transform: "translateX(0)", opacity: 1 },
+      ],
+      { duration: 220, easing: "ease-out" },
+    );
+    document.querySelector("#journey").animate(
+      [
+        { transform: "translateY(-15px)", opacity: 0 },
+        { transform: "none", opacity: 1 },
+      ],
+      { duration: 280, easing: "ease-out" },
+    );
+  }
+}
+selectPlace(cursor, false);
+document.querySelector("#prev").onclick = () => selectPlace(cursor - 1);
+document.querySelector("#next").onclick = () => selectPlace(cursor + 1);
+document.querySelector("#spin").onclick = () =>
+  selectPlace(cursor + 1 + Math.floor(Math.random() * (cards.length - 1)));
+drum.onkeydown = (e) => {
+  const keys = {
+    ArrowRight: cursor + 1,
+    ArrowUp: cursor + 1,
+    ArrowLeft: cursor - 1,
+    ArrowDown: cursor - 1,
+    Home: 0,
+    End: cards.length - 1,
+  };
+  if (Object.hasOwn(keys, e.key)) {
+    e.preventDefault();
+    selectPlace(keys[e.key]);
+  }
+};
+let startX = null;
+drum.onpointerdown = (e) => {
+  if (!e.isPrimary) return;
+  startX = e.clientX;
+  drum.setPointerCapture(e.pointerId);
+};
+drum.onpointermove = (e) => {
+  if (startX === null || !drum.hasPointerCapture(e.pointerId)) return;
+  const delta = startX - e.clientX;
+  if (Math.abs(delta) > 38) {
+    selectPlace(cursor + Math.sign(delta));
+    startX = e.clientX;
+  }
+};
+drum.onlostpointercapture = () => {
+  startX = null;
+};

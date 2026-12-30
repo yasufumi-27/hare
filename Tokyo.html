@@ -723,10 +723,10 @@ article .shoptext{min-width:0;padding:0;background:none;color:inherit;isolation:
 #localOptions{font-size:13px;padding:12px;border:1px solid #dfdfd1;background:#fff;border-radius:12px;margin-bottom:12px}#localOptions select{width:auto;padding:6px;font-size:13px}#localOptions a{color:#176451;text-decoration:underline}
 #suggest{z-index:15}#suggest button{font-size:13px}#suggest button small{display:block;letter-spacing:0;color:#51635c;font-weight:400}
 @media(max-width:470px){#railbody{padding:10px}#lineList,#stopGrid{grid-template-columns:1fr 1fr}#companies button{padding:6px 9px}#railBox{width:96vw;max-width:96vw}}
-</style><style>article .outs{display:flex;flex-wrap:wrap;gap:7px;margin:6px 0 16px}article .outs a{font-size:13px;background:#ebf4e9;border-radius:8px;border:0;padding:7px;margin:0}article .newhere{font-size:15px;margin:auto;color:#164d41;background:#ffddc9;padding:13px;border-radius:10px}</style><header><a href="index.html">← 全国版</a><b>♡　DATE IN TOKYO</b><button id="saved"></button></header>
-<main><section><small>TOKYO　/　85 LINES</small><h1>ふたりの東京デート</h1>
-<svg viewBox="0 0 150 120" fill="none"><g transform="rotate(-20 75 60)"><rect x="14" y="18" width="122" height="84" rx="42" stroke="#cce996" stroke-width="7"/><rect x="14" y="18" width="122" height="84" rx="42" stroke="white" stroke-width="5" stroke-linecap="round" stroke-dasharray=".1 17"/><circle cx="55" cy="18" r="9" fill="#ff957a" stroke="white" stroke-width="3"/></g><path d="M75 78L55 59C42 42 64 32 75 47C86 32 108 42 95 59Z" fill="#ffa58b"/></svg>
-<div id="search"><input id="q" type="search" placeholder="全651駅から探す　例：しぶや、恵比寿駅" aria-label="東京の駅名" autocomplete="off"><div id="suggest"></div></div></section>
+</style><style>article .outs{display:flex;flex-wrap:wrap;gap:7px;margin:6px 0 16px}article .outs a{font-size:13px;background:#ebf4e9;border-radius:8px;border:0;padding:7px;margin:0}article .newhere{font-size:15px;margin:auto;color:#164d41;background:#ffddc9;padding:13px;border-radius:10px}</style><link rel="icon" href="pin.svg"><link rel="stylesheet" href="style.css"><body class="rail">
+<div class="carriage"><header class="mast"><a class="brand" href="index.html">ふたりの地図</a><div class="menu" role="navigation" aria-label="エリア"><a href="index.html">全国</a><a href="Kanto.html">関東</a><a href="Tokyo.html" aria-current="page">東京</a></div><button id="saved"></button></header></div><main><section><small>東京都内　85路線</small><h1>ふたりの東京デート</h1>
+
+<div id="search"><input id="q" type="search" placeholder="651駅から検索（例：しぶや）" aria-label="東京の駅名" autocomplete="off"><div id="suggest"></div></div></section>
 <button id="jump" onclick="(document.querySelector('article:has(.cover)')||el('title')).scrollIntoView()"></button>
 <dialog id="viewer"><div class="legend"><strong id="picName"></strong><button onclick="el('viewer').close()">閉じる ✕</button></div><img id="bigPic" referrerpolicy="no-referrer"><a id="credit" target="_blank" rel="noreferrer">写真の掲載元を開く ↗</a></dialog><div id="routes">
 <button id="browse" onclick="openRail()">沿線・駅から探す <span>複数選択可　›</span></button>
@@ -745,8 +745,8 @@ article .shoptext{min-width:0;padding:0;background:none;color:inherit;isolation:
 </div>
 <div id="railfoot"><div id="basket"></div><div class="railhead"><button onclick="draft.clear();paintStops()">全解除</button><button id="applyStops" onclick="applyStops()"></button></div></div>
 </dialog>
-<div class="bar"><button id="scope">選択駅</button><button id="area" aria-label="地図内">地図内</button><button id="every">全駅</button><button id="add">＋ おすすめ投稿</button></div>
-<nav></nav><div id="budget"><div><strong id="budgetTitle"></strong><small>1人分・複数選択可</small></div><div id="bands"></div></div><div id="map"></div>
+<div class="tools" id="conditions"><div class="bar"><button id="scope">選択駅</button><button id="area" aria-label="地図内">地図内</button><button id="every">全駅</button><button id="add">＋ おすすめ投稿</button></div>
+<nav aria-label="カテゴリー"></nav><div id="budget"><div><strong id="budgetTitle"></strong><small>1人分・複数選択可</small></div><div id="bands"></div></div><div id="map"></div></div>
 <div class="legend"><span><span style="color:#315cb8">● 選択駅</span> ● スポット　<span style="color:#b14732">■ 駅別の件数</span></span><button id="here">◎ 現在地周辺</button></div>
 <div style="font-size:12px;color:#52655f">「地図内」で地図を動かすと、その範囲の候補に絞れます。</div><div id="status" role="status"></div>
 <div id="filters">
@@ -766,7 +766,7 @@ article .shoptext{min-width:0;padding:0;background:none;color:inherit;isolation:
 <p>個人情報やURLは載せず、ご自身の感想だけをお書きください。</p>
 <button id="submit">投稿する</button><p id="warning" role="alert"></p>
 </form></dialog>
-<div id="localOptions"></div><div id="near"></div><h2 id="title"></h2><div id="cards"></div>
+<div id="localOptions"></div><div id="near"></div><a class="return" href="#conditions">絞り込みに戻る ↑</a><h2 id="title"></h2><div id="cards"></div>
 <aside id="note"></aside><details><summary>路線・駅データの出典</summary><a href="https://github.com/TrainLCD/StationAPI" target="_blank" rel="noopener">TrainLCD StationAPI</a> の駅・路線データを加工。<pre style="white-space:pre-wrap">MIT License
 
 Copyright (c) 2019 TinyKitten
@@ -1070,7 +1070,7 @@ function pins(b){
  const count=items.length,sz=at?30:count>1?26:18
  let marker=L.marker(p,{title:at?st[data[items[0]][0]]+'駅周辺':data[items[0]][2],icon:L.divIcon({className:at?'hub':'dot',html:at||count>1?String(count):'',iconSize:[sz,sz]})}).addTo(layer)
  marker.bindPopup(()=>{let box=document.createElement('div');box.style.cssText='max-height:145px;overflow:auto';if(at)box.textContent=st[data[items[0]][0]]+'駅周辺（店舗位置未登録）'
- items.forEach(i=>{let x=document.createElement('button');x.style.cssText='display:block;padding:7px;text-align:left';x.textContent=data[i][2]+' ↓';x.onclick=()=>{let a=$('row'+i);a.scrollIntoView({block:'center'});a.animate([{background:'#ffe2c7'},{background:'white'}],1400)};box.append(x)});return box},{autoPan:false})
+ items.forEach(i=>{let x=document.createElement('button');x.style.cssText='display:block;padding:7px;text-align:left';x.textContent=data[i][2]+' ↓';x.onclick=()=>{let a=$('row'+i);a.scrollIntoView({block:'center'});if(!matchMedia('(prefers-reduced-motion: reduce)').matches)a.animate([{background:'#ffe2c7'},{background:'white'}],1400)};box.append(x)});return box},{autoPan:false})
  }
 }
 function more(i){
@@ -1099,6 +1099,7 @@ firstPhotos=new Set(b.filter(x=>photos[data.indexOf(x)]).slice(0,6).map(x=>data.
 const photoCount=b.filter(x=>photos[data.indexOf(x)]).length
 $('jump').textContent=photoCount?'写真付きのお店を見る　↓　'+photoCount+'件':'検索結果へ　↓　'+b.length+'件'
 el('cards').innerHTML=b.map(row=>{let [i,c,n,t,url,tag]=row,query=encodeURIComponent('東京都 '+n+(n.includes(st[i])?'':' '+st[i].split('〈')[0]+'駅')),on=likes.has(n);return '<article id="row'+data.indexOf(row)+'">'+sourceLink(data.indexOf(row))+'<div><b style="--bg:'+['#ffe6d8','#f4e9cb','#dcece3','#e1e8f7'][c]+'">'+cats[c]+'</b>'+st[i]+'駅<button aria-label="'+(on?'保存解除':'保存')+'" onclick="save('+data.indexOf(row)+')">'+(on?'♥':'♡')+'</button></div><div class="shopline">'+cover(data.indexOf(row))+'<section class="shoptext"><h3>'+safe(n)+'</h3><p>'+safe(t)+'</p></section></div>'+more(data.indexOf(row))+'<footer>'+(url?'<a target="_blank" rel="noopener" href="'+url+'">'+tag+' ↗</a>':'')+'<a target="_blank" rel="noopener" href="https://www.google.com/search?q='+query+'+公式">詳細検索</a><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query='+query+'">地図・口コミ ↗</a></footer></article>'}).join('')||emptyRail()
+for(const control of document.querySelectorAll('#saved,#regions button,.bar button:not(#add),nav button,#bands button,#stations button')) control.setAttribute('aria-pressed',control.classList.contains('active'))
 el('note').textContent='SNSの紹介記録はHAMONI・ReelsMap・SparkRadar・InstaStatistics・DocentPro・Lemon8の公開情報に基づき、PR投稿も含みます。今回の追加候補には食べログと東京都公園協会の掲載情報も使用しています。「参考」は掲載情報、「推定」は業態や利用内容からの目安です。価格帯は下限で分類。散策は買い物・飲食代を含みません。写真は各掲載元のもので、現在のメニューや予算例と異なる場合があります。　東京版 β　｜　85路線区分・651駅・延べ'+data.length+'件（飲食 '+data.filter(x=>x[1]<2).length+'件）　東京都内の駅が対象。路線ごとの駅一覧は支線を含み、都外の途中駅を省略しています。駅からバス移動や長めの散歩が必要な候補も含みます。紹介記事や口コミは掲載当時の情報です。地図検索はピンのない候補を駅の概算位置で判定します。予算は駅ごとに選択でき、ページを開いている間は選択が残ります。営業状況・予約・駅からの距離は出発前にご確認ください。保存先はこのブラウザです。'
 }
 function norm(s){return s.normalize('NFKC').toLowerCase().replace(/[ァ-ヶ]/g,x=>String.fromCharCode(x.charCodeAt(0)-96)).replace(/[ヶけがゖ]/g,'が').replace(/[っつ]/g,'つ').replace(/[〈〉（）()・\s]/g,'').replace(/麴/g,'麹')}
@@ -1115,4 +1116,4 @@ function search(){
 }
 q.oninput=search;q.onfocus=search;q.onkeydown=e=>{if(e.isComposing)return;if(e.key==='Enter'&&q.value){let x=search();if(x.length)choose(x[0])}if(e.key==='Escape')suggest.innerHTML=''}
 document.addEventListener('click',e=>{if(!e.target.closest('#search'))suggest.innerHTML=''});init();render()
-</script></html>
+</script></body></html>
