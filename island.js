@@ -361,17 +361,21 @@ function startModel() {
   // Blend between seasonal palettes without recreating the geometry.
   const colors = island.geometry.attributes.color;
   const base = colors.array.slice();
+  // Each row follows the ticket sequence: spring, summer, autumn, winter.
   const palette = [
-    [0xff7996, 0xc3290e, 0xa3bed7],
-    [0xffa8b0, 0xf45a14, 0xe1efff],
-    [0xffbed1, 0xff922c, 0xffffff],
-    [0xffd2da, 0xffc541, 0xf2f7ff],
-    [0xffb5c8, 0xef6019, 0xffffff],
-    [0x86ad53, 0xbf8029, 0xe8f6ff],
-    [0x48bdc5, 0x3b9999, 0x418da8],
-    [0x4c995b, 0x947326, 0xd8f1ff],
+    [0xff7996, 0x29864a, 0xc3290e, 0xa3bed7],
+    [0xffa8b0, 0x46ad48, 0xf45a14, 0xe1efff],
+    [0xffbed1, 0x80ce46, 0xff922c, 0xffffff],
+    [0xffd2da, 0xa8db54, 0xffc541, 0xf2f7ff],
+    [0xffb5c8, 0x64bc42, 0xef6019, 0xffffff],
+    [0x86ad53, 0x59af49, 0xbf8029, 0xe8f6ff],
+    [0x48bdc5, 0x1bbddb, 0x3b9999, 0x418da8],
+    [0x4c995b, 0x27a757, 0x947326, 0xd8f1ff],
+    [white, 0x61789a, white, white],
+    [0xe9f7fc, 0x50678a, 0xe9f7fc, 0xe9f7fc],
+    [0xe1f1fc, 0x456386, 0xe1f1fc, 0xe1f1fc],
   ].map((row) => row.map((c) => new T.Color(c)));
-  const seasons = [base, base.slice(), base.slice()];
+  const seasons = palette[0].map(() => base.slice());
   const sample = new T.Color();
   for (let i = 0; i < base.length; i += 3) {
     sample.fromArray(base, i);
@@ -382,7 +386,7 @@ function startModel() {
           Math.abs(c.b - sample.b) <
         0.00001,
     );
-    if (match) for (const s of [1, 2]) match[s].toArray(seasons[s], i);
+    if (match) match.forEach((color, s) => color.toArray(seasons[s], i));
   }
   let season = -1,
     previous,
@@ -390,12 +394,12 @@ function startModel() {
   const carriage = document.querySelector(".carriage");
   function setSeason() {
     const next = Number(carriage.dataset.season || 0);
-    if (next < 0 || season === next) return;
+    if (!seasons[next] || season === next) return;
     previous = colors.array.slice();
     season = next;
     blend =
       motion.matches || !stage.classList.contains("ready") ? 1 : 0;
-    pink.color.set([0xffabc4, 0xf86c13, 0xffffff][season]);
+    pink.color.set([0xffabc4, 0xbde83d, 0xf86c13, 0xffffff][season]);
     wake();
   }
   new MutationObserver(setSeason).observe(carriage, {
@@ -451,7 +455,7 @@ function startModel() {
         b.z + Math.sin(f * 10),
       );
       b.petal.rotation.set(f * 21, b.x + f * 16, f * 15);
-      b.petal.visible = f < 0.94;
+      b.petal.visible = f < 0.94 && (season !== 1 || b.t < 0.3);
     }
     renderer.shadowMap.needsUpdate = true;
     renderer.render(scene, camera);

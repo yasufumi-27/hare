@@ -304,14 +304,20 @@
     opacity: 0;
     background: linear-gradient(145deg, #f3b077, #ffe5b2 55%, #ffa474);
   }
-  .home .carriage[data-season="1"]:after {
+  .home .carriage[data-season="1"] {
+    background-color: #75d2ff;
+  }
+  .carriage[data-season="1"] .sun {
+    background: #fff7ad;
+  }
+  .home .carriage[data-season="2"]:after {
     opacity: 1;
   }
 
-  .home .carriage[data-season="2"] {
+  .home .carriage[data-season="3"] {
     background-color: #acc6eb;
   }
-  .carriage[data-season="2"] .sun {
+  .carriage[data-season="3"] .sun {
     background: #fff6d9;
   }
   .modelStill {
