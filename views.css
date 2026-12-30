@@ -265,3 +265,48 @@
     max-width: calc(100% - 18px);
   }
 }
+
+@media screen {
+  .rail .workspace #cards article[id] button.cover {
+    padding: 0;
+    border: none;
+    background: var(--art) center/cover #e8ede6;
+  }
+  .rail .workspace #cards article[id] button.cover.missing::before,
+  .rail .workspace #cards.tiles article[id] button.cover.missing::before {
+    content: none;
+  }
+  .rail .workspace #cards article[id] button.cover:focus-visible {
+    outline: 3px solid #217064;
+    outline-offset: 2px;
+  }
+  .rail #googleMap {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    color: var(--ink);
+    font-size: 14px;
+    font-weight: bold;
+  }
+  .rail #googleMap:hover {
+    text-decoration: underline;
+  }
+  @media (max-width: 360px) {
+    .rail .mapActions :is(#here, #googleMap, button) {
+      font-size: 12px;
+    }
+  }
+}
+#map.googleRoads .leaflet-tile-pane {
+  filter: none;
+}
+.googleRoads .leaflet-bottom .mapBrand {
+  height: 18px;
+  width: auto;
+  margin: 10px 10px 6px;
+}
+.googleRoads .leaflet-control-attribution {
+  max-width: min(58vw, 280px);
+  white-space: normal;
+}

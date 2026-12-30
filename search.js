@@ -27,6 +27,45 @@ function jumpPhoto() {
     document.querySelector("article:has(.cover:not(.missing))") || $("title");
   card.scrollIntoView({ block: "start" });
 }
+// Keep the map link aligned with the current selection, pan and zoom.
+function linkGoogleMap(map, link) {
+  const update = () => {
+    const { lat, lng } = map.getCenter();
+    const url = new URL("https://www.google.com/maps/@");
+    url.search = new URLSearchParams({
+      api: "1",
+      map_action: "map",
+      center: [lat.toFixed(6), lng.toFixed(6)].join(","),
+      zoom: map.getZoom(),
+    });
+    link.href = url.href;
+  };
+  map.on("moveend", update);
+  update();
+}
+
+// The result photo opens the spot. Photo enlargement stays inside the detail card.
+function thumbnail(index) {
+  const photo = photos[index];
+  const image = photo
+    ? '<img loading="' +
+      (firstPhotos.has(index) ? "eager" : "lazy") +
+      '" referrerpolicy="no-referrer" alt="" src="' +
+      safe(photo[0]) +
+      '" onerror="this.parentNode.classList.add(&quot;missing&quot;);this.remove()">'
+    : "";
+  return (
+    '<button type="button" class="' +
+    (photo ? "cover" : "artwork") +
+    '" aria-haspopup="dialog" aria-label="' +
+    safe(data[index][2]) +
+    'の詳細" onclick="openSpot(' +
+    index +
+    ')">' +
+    image +
+    "</button>"
+  );
+}
 function spotRow(index) {
   const [i, c, n] = data[index];
   const [, price, level] = meta[index] || [];
@@ -40,12 +79,7 @@ function spotRow(index) {
     '" data-category="' +
     c +
     '">' +
-    (cover(index) ||
-      '<button class="artwork" aria-label="' +
-        safe(n) +
-        'の詳細" onclick="openSpot(' +
-        index +
-        ')"></button>') +
+    thumbnail(index) +
     '<button class="readSpot" aria-haspopup="dialog" onclick="openSpot(' +
     index +
     ')"><span>' +

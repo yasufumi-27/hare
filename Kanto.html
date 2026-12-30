@@ -744,7 +744,7 @@ article .shoptext{min-width:0;padding:0;background:none;color:inherit;isolation:
 <div class="atlas">
 <div class="bar"><button id="scope">選択駅</button><button id="area" aria-label="地図内">地図内</button><button id="every">全駅</button></div>
 <div id="map"></div>
-<div class="mapActions"><button id="here">◎ 現在地</button><button onclick="el('helpMap').showModal()">地図の見方</button></div>
+<div class="mapActions"><button id="here">◎ 現在地</button><a id="googleMap" target="_blank" rel="noopener noreferrer">Google マップ ↗</a><button onclick="el('helpMap').showModal()">地図の見方</button></div>
 <dialog id="helpMap" aria-label="地図の見方"><div class="sheetTop"><strong>地図の見方</strong><button onclick="el('helpMap').close()">閉じる ×</button></div>
 <p>青い点は選択駅、緑の点はスポット、赤い四角は駅ごとの件数です。</p><p>丸い数字を押すと拡大します。「地図内」を選ぶと、表示範囲にある候補だけを探せます。</p></dialog>
 </div><div class="matches">
@@ -825,7 +825,7 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 </pre></details></main>
-<script src="clusters.js"></script><script>/*BSD 2-Clause License
+<script src="basemap.js"></script><script src="clusters.js"></script><script>/*BSD 2-Clause License
 
 Copyright (c) 2010-2023, Volodymyr Agafonkin
 Copyright (c) 2010-2011, CloudMade
@@ -868,11 +868,12 @@ const safe=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAl
 const msg=s=>$('status').textContent=s
 function makeMap(id){
  const m=L.map(id,{scrollWheelZoom:false,minZoom:6,maxZoom:18}).setView(locs[station],14)
- L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',maxZoom:19}).on('tileerror',()=>msg('背景地図を読み込めません。駅名検索は引き続き使えます。')).addTo(m)
+ installBaseMap(m)
  return m
 }
 function init(){
  map=makeMap('map');layer=L.layerGroup().addTo(map)
+ linkGoogleMap(map, $('googleMap'))
  map.on('moveend',()=>{if(range&&!fav)render()})
  map.on('zoomend',()=>{if(!range||fav)pins(lastRows)})
  $('stop').innerHTML=st.map((s,i)=>'<option value="'+i+'">'+provinces[regionOf[i]]+'・'+s+'</option>').join('')
@@ -1143,7 +1144,7 @@ function pins(b){
 }
 function detailsFor(index){
  const [i,c,n,t,url,tag]=data[index],query=encodeURIComponent(province(i)+' '+n+(n.includes(st[i])?'':' '+st[i].split('〈')[0]+'駅'))
- return '<footer>'+sourceLink(index)+(url?'<a target="_blank" rel="noopener" href="'+url+'">'+tag+' ↗</a>':'')+'<a target="_blank" rel="noopener" href="https://www.google.com/search?q='+query+'+公式">詳細検索</a><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query='+query+'">地図・口コミ ↗</a></footer>'
+ return '<footer>'+sourceLink(index)+(url?'<a target="_blank" rel="noopener" href="'+url+'">'+tag+' ↗</a>':'')+'<a target="_blank" rel="noopener" href="https://www.google.com/search?q='+query+'+公式">詳細検索</a><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query='+query+'">Google マップで開く ↗</a></footer>'
 }
 function more(i){
  let [p,c,b,id]=meta[i]||[]
