@@ -1431,10 +1431,36 @@
     border-radius: 0;
   }
   .roll button {
-    font: 28px serif;
-    border: 1px solid #9dada6;
+    display: grid;
+    place-items: center;
     height: 54px;
-    border-radius: 50%;
+    color: #ffda91;
+    --nudge: 1;
+  }
+  .roll #prev {
+    --nudge: -1;
+  }
+  .roll button svg {
+    width: 100%;
+    transform: scaleX(var(--nudge));
+    filter: drop-shadow(0 2px 0 #061b1d);
+  }
+  .roll button:is(:hover, :focus-visible) {
+    background: transparent;
+    color: #fff7df;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .roll button svg {
+      transition: transform 180ms ease-out;
+    }
+    @media (hover: hover) {
+      .roll button:hover svg {
+        transform: scaleX(var(--nudge)) translateX(4px);
+      }
+    }
+    .roll button:active svg {
+      transform: scaleX(var(--nudge)) scale(.88);
+    }
   }
   .tuner button:hover,
   .tuner button:focus-visible {
@@ -1455,18 +1481,25 @@
     overflow: hidden;
     position: relative;
     text-align: center;
-    background: linear-gradient(#081716, #152626 50%, #0a1c1c 50%, #112222);
+    background: linear-gradient(#041110, #142929 42% 58%, #061312);
     border: 1px solid #466361;
     border-radius: 5px;
     box-shadow:
       inset 0 4px 10px #0007,
       0 1px 1px #75867e;
   }
-  #strip {
+  .curtain {
     font: 900 clamp(32px, 3vw, 48px)/1.8 var(--serif);
     letter-spacing: 0.22em;
     padding-left: 0.22em;
     color: #ffe7b2;
+    white-space: nowrap;
+    mask-image: linear-gradient(transparent, black 22% 78%, transparent);
+  }
+  .curtain[aria-hidden] {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
   }
   #drum:before,
   #drum:after {
@@ -1601,7 +1634,7 @@
     #serial {
       font-size: 13px;
     }
-    #strip {
+    .curtain {
       letter-spacing: 0.04em;
       padding-left: 0.04em;
     }
@@ -1653,7 +1686,7 @@
     .roll {
       gap: 14px;
     }
-    #strip {
+    .curtain {
       font-size: 32px;
       line-height: 1.65;
       letter-spacing: 0.18em;
@@ -1769,7 +1802,7 @@
     .roll {
       gap: 5px;
     }
-    #strip {
+    .curtain {
       font-size: 29px;
     }
     #spin {

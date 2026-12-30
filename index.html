@@ -9,9 +9,15 @@
     <div class="tuner">
       <output hidden id="serial"></output>
       <div class="roll">
-        <button id="prev" aria-label="前の都道府県">←</button>
-        <div id="drum" role="slider" tabindex="0" aria-label="都道府県" aria-valuemin="1" aria-valuemax="47"><div id="strip"></div></div>
-        <button id="next" aria-label="次の都道府県">→</button>
+        <button id="prev" aria-label="前の都道府県"><svg viewBox="0 0 52 42" aria-hidden="true" fill="currentColor">
+          <path d="M6 12H24L20 8H29L44 21L29 34H20L24 30H6L9 26H28L34 21L28 16H9Z"/>
+          <path d="M2 19H26L28.5 21L26 23H2L4 21Z"/>
+        </svg></button>
+        <div id="drum" role="slider" tabindex="0" aria-label="都道府県" aria-valuemin="1" aria-valuemax="47"><div id="strip" class="curtain"></div></div>
+        <button id="next" aria-label="次の都道府県"><svg viewBox="0 0 52 42" aria-hidden="true" fill="currentColor">
+          <path d="M6 12H24L20 8H29L44 21L29 34H20L24 30H6L9 26H28L34 21L28 16H9Z"/>
+          <path d="M2 19H26L28.5 21L26 23H2L4 21Z"/>
+        </svg></button>
       </div>
       <button id="spin">おまかせ</button>
     </div>

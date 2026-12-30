@@ -174,13 +174,36 @@ const destination = document.querySelector("#destination");
 const memo = document.querySelector("#memo");
 const go = document.querySelector("#go");
 let cursor = 18;
+
+// Both names travel on the same vertical roll, curving away at its edges.
+function rollName(pref, direction) {
+  drum.querySelector(".curtain[aria-hidden]")?.remove();
+  strip.getAnimations().forEach((animation) => animation.cancel());
+  const previous = strip.textContent;
+  strip.textContent = pref;
+  if (!direction || reduced.matches || previous === pref) return;
+
+  const outgoing = document.createElement("div");
+  outgoing.className = "curtain";
+  outgoing.setAttribute("aria-hidden", "true");
+  outgoing.textContent = previous;
+  drum.append(outgoing);
+  const frame = (offset) => ({
+    transform: `perspective(300px) translateY(${offset * 100}%) rotateX(${-offset * 54}deg)`,
+    opacity: 1 - Math.abs(offset) * 0.65,
+  });
+  const timing = { duration: 430, easing: "cubic-bezier(.28,.08,.18,1)" };
+  outgoing.animate([frame(0), frame(-direction)], timing).onfinish = () =>
+    outgoing.remove();
+  strip.animate([frame(direction), frame(0)], timing);
+}
 function selectPlace(index, animate = true) {
   const dir = Math.sign(index - cursor);
   cursor = ((index % cards.length) + cards.length) % cards.length;
   const item = cards[cursor];
   const pref = prefs[cursor].textContent;
   const spot = item.querySelector("h2").textContent;
-  strip.textContent = pref;
+  rollName(pref, animate ? dir : 0);
   serial.textContent = String(cursor + 1).padStart(2, "0") + " / 47";
   destination.textContent = spot;
   memo.textContent = item.querySelector("p").textContent;
@@ -189,13 +212,6 @@ function selectPlace(index, animate = true) {
   drum.setAttribute("aria-valuenow", cursor + 1);
   drum.setAttribute("aria-valuetext", pref);
   if (animate && !reduced.matches) {
-    strip.animate(
-      [
-        { transform: "translateX(" + dir * 40 + "%)", opacity: 0 },
-        { transform: "translateX(0)", opacity: 1 },
-      ],
-      { duration: 220, easing: "ease-out" },
-    );
     document.querySelector("#journey").animate(
       [
         { transform: "translateY(-15px)", opacity: 0 },
