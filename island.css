@@ -1,0 +1,377 @@
+@media screen {
+  .home .carriage {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background:
+      linear-gradient(163deg, #5db9c24a, transparent 55%, #ffebc6cf), #b3e1d6;
+    color: #10383a;
+    border: 0;
+  }
+  .home .carriage::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: -1;
+    opacity: 0.17;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' width='160' height='160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.72' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' opacity='.8' filter='url(%23grain)'/%3E%3C/svg%3E");
+  }
+  .home .carriage .mast {
+    height: 82px;
+    background: none;
+    color: #10383a;
+    position: relative;
+    z-index: 2;
+  }
+  .home .carriage .mast .brand,
+  .home .carriage .menu a {
+    color: #0d3639;
+  }
+  .home .carriage .mast .brand:before {
+    filter: brightness(0) saturate(100%) invert(17%) sepia(19%) saturate(1536%)
+      hue-rotate(134deg);
+  }
+  .home .carriage .menu a[aria-current] {
+    color: #872d1a;
+  }
+  .home .carriage .menu a:after {
+    background: #a03c22;
+  }
+  .home .vista {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(360px, 37%);
+    gap: 2%;
+    align-items: center;
+    padding: 16px 4vw 55px;
+    position: relative;
+  }
+  .theatre {
+    position: relative;
+    aspect-ratio: 1.35;
+    isolation: isolate;
+    min-width: 0;
+  }
+  .theatre:after {
+    content: "";
+    position: absolute;
+    inset: 79% 10% 1%;
+    z-index: -1;
+    background: radial-gradient(ellipse, #1c575657, transparent 68%);
+    filter: blur(9px);
+  }
+  .sun {
+    position: absolute;
+    left: 22%;
+    top: 3%;
+    width: 38%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: linear-gradient(150deg, #ffefae, #ff9c65);
+    box-shadow:
+      0 0 0 8px #fff8ca47,
+      0 0 0 10px #fff8ca82,
+      0 0 70px 27px #ffefad91;
+    z-index: -1;
+  }
+  #island {
+    position: absolute;
+    width: 112%;
+    height: 112%;
+    left: -6%;
+    top: -6%;
+    display: block;
+    touch-action: pan-y;
+    cursor: grab;
+    user-select: none;
+  }
+  #island:active {
+    cursor: grabbing;
+  }
+  .booking {
+    min-width: 0;
+    position: relative;
+  }
+  .home .booking h1 {
+    text-align: left;
+    margin: 0 0 22px;
+    font-size: clamp(30px, 3.45vw, 53px);
+    line-height: 1.29;
+    font-weight: 900;
+    color: #0c3940;
+    letter-spacing: 0.02em;
+  }
+  .booking h1 span {
+    display: block;
+  }
+  .booking h1 span:first-child {
+    font-size: 0.66em;
+    letter-spacing: 0.13em;
+    margin-bottom: 5px;
+  }
+  .pass {
+    background: linear-gradient(145deg, #205256, #0b2c30 75%);
+    border-radius: 26px;
+    padding: 9px;
+    box-shadow:
+      inset 0 1px 1px #ffffff6e,
+      0 5px #092326,
+      0 8px 0 #bb985a,
+      0 11px #153235,
+      0 22px 26px -12px #123a3e78;
+  }
+  .home .pass .window {
+    height: auto;
+    aspect-ratio: 3;
+    box-shadow: 0 1px #eac7899e;
+    border: 2px solid #081f23;
+    border-radius: 18px 18px 5px 5px;
+    background-position: center;
+  }
+  .home .pass .scenery {
+    object-position: center;
+  }
+  .home .pass .sceneryControls {
+    bottom: 0;
+    right: 4px;
+  }
+  .home .booking .console {
+    position: relative;
+    padding: 12px 2px 0;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+  .home .booking .tuner {
+    display: block;
+    width: 100%;
+    max-width: none;
+  }
+  .home .booking .roll {
+    grid-template-columns: 50px minmax(0, 1fr) 50px;
+    gap: 8px;
+  }
+  .home .booking .roll button {
+    height: 50px;
+  }
+  .home .booking #drum {
+    border: 1px solid #be9b5e;
+    box-shadow:
+      0 2px #ffffff38,
+      inset 0 6px 8px #0008,
+      inset 0 -5px 8px #0005;
+    border-radius: 9px;
+  }
+  .home .booking .curtain {
+    font-size: clamp(24px, 2.4vw, 33px);
+    line-height: 1.7;
+    letter-spacing: 0.1em;
+    padding-left: 0.1em;
+  }
+  .home .booking .stub {
+    min-height: 78px;
+    max-width: none;
+    margin: 0;
+    width: 100%;
+    border-radius: 5px;
+    grid-template-columns: minmax(0, 1fr) 30%;
+    position: relative;
+    transform-origin: top;
+  }
+  .home .booking #journey {
+    padding: 12px 8px 12px 19px;
+  }
+  .home .booking #destination {
+    font-size: clamp(17px, 1.46vw, 22px);
+  }
+  .home .booking #go {
+    font-size: 14px;
+    color: #933c23;
+    padding-right: 6px;
+  }
+  .home .booking .tuner #spin {
+    position: absolute;
+    bottom: -58px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: #143e3e;
+    font-weight: 700;
+    min-height: 44px;
+    white-space: nowrap;
+  }
+  .home .booking .tuner #spin:active {
+    color: #98371e;
+  }
+  .home .booking .tuner #spin:before {
+    content: "✦";
+    padding-right: 6px;
+  }
+  .home .vista {
+    padding-bottom: 82px;
+  }
+  @media (max-width: 900px) {
+    .home .carriage .mast {
+      height: 62px;
+      padding-inline: 16px;
+    }
+    .home .carriage .mast .brand {
+      font-size: 20px;
+      gap: 5px;
+    }
+    .home .carriage .menu a {
+      font-size: 14px;
+      padding: 0 9px;
+      letter-spacing: 0;
+    }
+    .home .vista {
+      display: flex;
+      flex-direction: column;
+      max-width: 590px;
+      padding: 0 16px 68px;
+      gap: 0;
+    }
+    .booking {
+      display: contents;
+    }
+    .home .booking h1 {
+      order: -1;
+      text-align: center;
+      font-size: clamp(25px, 6.9vw, 36px);
+      margin: 8px 0 0;
+    }
+    .booking h1 span:first-child {
+      margin: 0;
+      font-size: 0.62em;
+    }
+    .theatre {
+      width: 100%;
+      aspect-ratio: 1.38;
+      margin: 5px auto 11px;
+    }
+    .sun {
+      top: 6%;
+    }
+    .pass {
+      width: 100%;
+      position: relative;
+      z-index: 1;
+      padding: 7px;
+      border-radius: 21px;
+    }
+    .home .pass .window {
+      aspect-ratio: 3.4;
+    }
+    .home .booking .console {
+      padding: 9px 2px 0;
+      gap: 8px;
+    }
+    .home .booking .stub {
+      min-height: 60px;
+    }
+    .home .booking .roll {
+      grid-template-columns: 44px minmax(0, 1fr) 44px;
+    }
+    .home .booking .roll button {
+      height: 44px;
+    }
+    .home .booking .curtain {
+      font-size: 25px;
+      line-height: 1.72;
+    }
+    .home .booking #go {
+      font-size: 13px;
+    }
+    .home .booking .tuner #spin {
+      bottom: -60px;
+    }
+  }
+  @media (max-width: 365px) {
+    .home .carriage .mast .brand {
+      font-size: 17px;
+    }
+    .home .carriage .menu a {
+      padding-inline: 6px;
+    }
+    .home .booking #go {
+      font-size: 12px;
+    }
+  }
+}
+@media screen {
+  .home .carriage:after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    pointer-events: none;
+    opacity: 0;
+    background: linear-gradient(145deg, #f3b077, #ffe5b2 55%, #ffa474);
+  }
+  .home .carriage[data-season="1"]:after {
+    opacity: 1;
+  }
+
+  .home .carriage[data-season="2"] {
+    background-color: #acc6eb;
+  }
+  .carriage[data-season="2"] .sun {
+    background: #fff6d9;
+  }
+  .modelStill {
+    position: absolute;
+    inset: -6%;
+    width: 112%;
+    height: 112%;
+    object-fit: contain;
+    pointer-events: none;
+  }
+  .ready .modelStill {
+    display: none;
+  }
+  .mist {
+    position: absolute;
+    top: 21%;
+    left: -33%;
+    width: 59%;
+    height: 2%;
+    z-index: -1;
+    background: #fff8dc95;
+    border-radius: 99px;
+    box-shadow:
+      6em 1em #fff8dc6b,
+      -3em 0.52em #fff8dc95;
+  }
+  .mist.far {
+    left: auto;
+    right: 3%;
+    width: 32%;
+    top: 13%;
+    transform: scale(0.64);
+  }
+  .home .booking #go {
+    white-space: nowrap;
+  }
+  @media (max-width: 365px) {
+    .home .booking .stub {
+      grid-template-columns: 1fr 88px;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .home .carriage:after,
+    .sun {
+      transition: opacity 1.2s;
+    }
+    .home .carriage {
+      transition: background-color 1s;
+    }
+    .ready:not(.turned) #island {
+      animation: arrive 0.84s cubic-bezier(0.18, 0.79, 0.26, 1);
+    }
+    @keyframes arrive {
+      from {
+        transform: translateY(12px) scale(0.95);
+      }
+    }
+  }
+}

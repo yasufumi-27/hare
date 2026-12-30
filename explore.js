@@ -212,9 +212,13 @@ function selectPlace(index, animate = true) {
   drum.setAttribute("aria-valuenow", cursor + 1);
   drum.setAttribute("aria-valuetext", pref);
   if (animate && !reduced.matches) {
-    document.querySelector("#journey").animate(
+    document.dispatchEvent(new CustomEvent("journeychange", { detail: dir }));
+    document.querySelector(".stub").animate(
       [
-        { transform: "translateY(-15px)", opacity: 0 },
+        {
+          transform: "perspective(550px) translateY(-12px) rotateX(-32deg)",
+          opacity: 0.45,
+        },
         { transform: "none", opacity: 1 },
       ],
       { duration: 280, easing: "ease-out" },
@@ -280,9 +284,13 @@ function setupScenery() {
       picture?.classList.toggle("current", i === index);
       next.children[i].classList.toggle("current", i === index);
     });
+    document.querySelector(".carriage").dataset.season = index;
     next.setAttribute("aria-label", names[index] + "、次の風景へ");
     play.classList.toggle("paused", paused);
-    play.setAttribute("aria-label", "風景の自動切り替えを" + (paused ? "再生" : "停止"));
+    play.setAttribute(
+      "aria-label",
+      "アニメーションを" + (paused ? "再生" : "停止"),
+    );
     if (!paused && !document.hidden) timer = setTimeout(advance, 6000);
   }
   function advance() {

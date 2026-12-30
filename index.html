@@ -1,16 +1,26 @@
 <!doctype html><html lang=ja><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><link rel="preload" href="fonts/Medium.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/Bold.woff2" as="font" type="font/woff2" crossorigin><title>ふたりの日本旅｜全国デートスポットマップ</title><style>
 *{box-sizing:border-box}body{margin:auto;max-width:760px;background:#fffbf4;color:#243e42;font:15px system-ui,sans-serif;padding:16px}header{text-align:center;padding:22px 0}b,small{color:#b64643;letter-spacing:2px;font-weight:700}h1{font: bold clamp(20px,5.6vw,34px) serif;margin:10px 0}header div{font-size:13px}section{background:#e4f1ee;border-radius:22px;padding:14px;position:relative}aside{position:absolute;top:10%;left:7%;font:bold clamp(18px,5vw,32px) serif;line-height:1.5}em{color:#cd514b}main{display:grid;grid-template-columns:repeat(11,1fr);gap:3px}button,input,a{font:inherit;color:inherit;border:none;border-radius:10px;background:white;padding:10px;cursor:pointer;text-decoration:none}main button{padding:0;height:clamp(31px,7vw,48px);font-size:clamp(8px,2.35vw,15px);font-weight:bold;border-radius:6px;background:var(--c)}button.on,button:hover{background:#be4944;color:white}nav{display:flex;gap:6px;flex-wrap:wrap;margin:16px 0}nav button{font-size:13px;padding:8px;border:1px solid #eaded1}input{width:100%;border:1px solid #eaded1}article{background:white;border:1px solid #eee3d9;border-radius:16px;margin:12px 0;padding:18px}h2{font-size:19px;margin:7px 0}p{line-height:1.7;margin:6px 0 12px}a{float:right;display:inline-block;background:#235653;color:white;font-size:13px}footer{font-size:12px;margin:18px 0}strong{display:none}
 @page{size:A4;margin:13mm} @media print{body{padding:0;print-color-adjust:exact}nav,input,main,section,#count{display:none}header{padding:4px}h1{font-size:23px;margin:5px}article{height:117px;margin:0 0 5px;padding:12px 16px;break-inside:avoid}article:nth-child(7n+1){break-before:page}article:first-child{break-before:auto}a{float:right}h2{font-size:18px;margin:3px 0}p{font-size:13px;margin:0}small{font-size:12px}footer{margin:4px}strong{display:block;font-size:11px;text-align:center;margin-bottom:8px}}
-</style><link rel="icon" href="pin.svg"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="layout.css"><link rel="stylesheet" href="focus.css"><link rel="stylesheet" href="views.css"><script defer src="views.js"></script><link rel="stylesheet" href="soft.css"><body class="home">
+</style><link rel="icon" href="pin.svg"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="layout.css"><link rel="stylesheet" href="focus.css"><link rel="stylesheet" href="views.css"><script defer src="views.js"></script><link rel="stylesheet" href="soft.css"><link rel="stylesheet" href="island.css"><script type="module" src="island.js"></script><body class="home">
 <div class="carriage"><header class="mast"><a class="brand" href="index.html">ふたりの地図</a><div class="menu" role="navigation" aria-label="エリア"><a href="index.html" aria-current="page">全国</a><a href="Kanto.html">関東</a><a href="Tokyo.html">東京</a></div></header>
 <div class="vista">
+  <div class="theatre">
+    <div class="sun"></div>
+    <div class="mist" aria-hidden="true"></div>
+    <div class="mist far" aria-hidden="true"></div>
+    <img class="modelStill" src="art/island.webp" alt="" fetchpriority="high">
+    <canvas id="island" aria-label="富士山と桜の島を走る列車。左右にドラッグして回転"></canvas>
+  </div>
+  <div class="booking">
+    <h1><span>次の休日、</span><span>ふたりでどこ行く？</span></h1>
+    <div class="pass">
   <div class="window">
     <img class="scenery" src="art/autumn.webp" alt="" fetchpriority="low">
     <img class="scenery" src="art/winter.webp" alt="" fetchpriority="low">
-    <h1><span>次の休日、</span><span>ふたりでどこ行く？</span></h1>
+
     <div class="sceneryControls" hidden>
       <button id="nextScene" aria-label="次の風景へ"><i></i><i></i><i></i></button>
-      <button id="playScene" aria-label="風景の自動切り替えを停止"></button>
+      <button id="playScene" aria-label="アニメーションを停止"></button>
     </div>
   </div>
   <div class="console">
@@ -34,7 +44,7 @@
       <a id="go" target="_blank" rel="noopener">地図を開く ↗</a>
     </div>
   </div>
-</div></div>
+</div></div></div></div>
 <div class="wrap"><div class="lookup">
 <button class="openSearch" onclick="showFinder()">都道府県・スポット名で探す</button>
 </div>
