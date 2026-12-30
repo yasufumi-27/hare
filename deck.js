@@ -25,7 +25,7 @@ const openSpot = (() => {
     card.dataset.category = category;
     card.innerHTML =
       '<div class="cardScroll">' +
-      (cover(index) || '<div class="scene"></div>') +
+      '<div class="scene"></div>' +
       '<div class="caption"><div class="place">' +
       safe(st[stationIndex] + "駅　/　" + cats[category]) +
       "</div>" +
@@ -38,10 +38,25 @@ const openSpot = (() => {
       "</div></div>" +
       detailsFor(index) +
       '<button class="bookmark"></button>';
-    const photo = card.querySelector("img");
-    if (photo) {
-      photo.loading = "eager";
+    if (photos[index]) {
+      const [src, source] = photos[index];
+      const cover = card.querySelector(".scene");
+      cover.className = "cover";
+      const photo = new Image();
       photo.draggable = false;
+      photo.alt = name + "の掲載写真";
+      photo.referrerPolicy = "no-referrer";
+      photo.onerror = () => {
+        const fallback = document.createElement("a");
+        fallback.className = "cover missing";
+        fallback.href = source;
+        fallback.target = "_blank";
+        fallback.rel = "noopener noreferrer";
+        fallback.setAttribute("aria-label", name + "の写真の掲載元");
+        cover.replaceWith(fallback);
+      };
+      cover.append(photo);
+      photo.src = src;
     }
     const bookmark = card.querySelector(".bookmark");
     const mark = () => {

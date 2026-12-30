@@ -90,15 +90,6 @@
     object-fit: cover;
     display: block;
   }
-  #spot .postcard .cover span {
-    bottom: 12px;
-    right: 14px;
-    line-height: 28px;
-    width: 28px;
-    text-align: center;
-    padding: 0;
-    font-size: 17px;
-  }
   #spot .postcard .cover.missing:before {
     content: "写真の掲載元 ↗";
     position: absolute;
@@ -401,10 +392,6 @@
   .rail #spot .postcard .bookmark {
     top: 18px;
     left: 18px;
-  }
-  #spot .postcard .cover span {
-    right: 20px;
-    bottom: 20px;
   }
   @media (max-height: 700px) {
     .rail #spot .deck {

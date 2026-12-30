@@ -411,7 +411,6 @@
     gap: 18px;
   }
   #cards article a:not(.cover),
-  #credit,
   #localOptions a {
     display: inline-flex;
     align-items: center;

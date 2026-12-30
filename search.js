@@ -44,7 +44,7 @@ function linkGoogleMap(map, link) {
   update();
 }
 
-// The result photo opens the spot. Photo enlargement stays inside the detail card.
+// The result photo opens the spot.
 function thumbnail(index) {
   const photo = photos[index];
   const image = photo

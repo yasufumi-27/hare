@@ -689,7 +689,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
 </style><style>
 article .cover{display:block;position:relative;border-radius:14px 14px 5px 5px;overflow:hidden;margin:-9px -9px 14px;aspect-ratio:2.05;background:#e2ebe4}
 .cover img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .3s}
-.cover:hover img{transform:scale(1.045)}.cover span{position:absolute;color:white;background:#172d27ce;padding:5px 10px;border-radius:14px;bottom:8px;right:9px;font:11px system-ui}.cover.missing{aspect-ratio:auto;height:44px}
+#cards .cover:hover img{transform:scale(1.045)}.cover span{position:absolute;color:white;background:#172d27ce;padding:5px 10px;border-radius:14px;bottom:8px;right:9px;font:11px system-ui}.cover.missing{aspect-ratio:auto;height:44px}
 .money{font-size:13px;color:#245748;display:block;margin-bottom:5px}
 </style><style>#routes button:last-child{grid-column:1/-1}article .feature{color:#8b4325;background:#ffeddf;font-weight:bold;font-size:12px;align-self:flex-start;padding:5px 10px;border-radius:8px;margin:0 0 10px}</style><style>
 #jump{display:block;background:#e0eee5;color:#164d41;width:100%;font-size:14px;font-weight:650;padding:11px 4px;border-radius:12px;margin:12px 0}
@@ -700,7 +700,6 @@ article .shopline .cover{margin:0;flex:0 0 36%;aspect-ratio:1;border-radius:13px
 .shopline .missing:before{content:"写真の掲載元 ↗";font-size:12px}.shopline .missing span{display:none}
 article .shoptext{min-width:0;padding:0;background:none;color:inherit;isolation:auto;border-radius:0}
 .shoptext:before{display:none}.shoptext h3{margin:0 0 6px;font-size:17px;line-height:1.4}.shoptext p{margin:0;line-height:1.55;font-size:13px}
-#viewer{width:min(92vw,650px)}#bigPic{display:block;max-height:65vh;width:100%;object-fit:contain;margin-bottom:12px;border-radius:12px}#viewer button{flex-shrink:0}#credit{font-size:14px;text-decoration:underline}
 </style><style>#routes{display:block}#routes #browse{display:flex;justify-content:space-between;align-items:center;background:#164d41;color:white;padding:13px 16px;width:100%;font-size:16px;font-weight:650}#routes button:before{display:none}#browse span{font-weight:400;font-size:12px;color:#def0cc}
 #chosen,#companies,#basket{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
 #chosen{max-height:110px;overflow:auto}
@@ -790,7 +789,7 @@ article .shoptext{min-width:0;padding:0;background:none;color:inherit;isolation:
     </div>
   </div>
 </dialog>
-<dialog id="viewer"><div class="legend"><strong id="picName"></strong><button onclick="el('viewer').close()">閉じる ✕</button></div><img id="bigPic" referrerpolicy="no-referrer"><a id="credit" target="_blank" rel="noreferrer">写真の掲載元を開く ↗</a></dialog><dialog id="railBox">
+<dialog id="railBox">
 <div class="railhead"><strong>沿線・駅から探す</strong><button onclick="$('railBox').close()">閉じる ✕</button></div>
 <div id="railbody">
 
@@ -948,17 +947,7 @@ for(const [i,[k,p]] of Object.entries(updates))meta[i]=[meta[i]?.[0]||null,p,k]
 for(const [i,n,t] of [[94,'トラットリア マトゥーロ','駒込でイタリアンとワインを楽しむ'],[251,'アントニオ デル ポライオーロ','品川でイタリア料理をシェア'],[484,'ロゼット センチュリーコート丸の内','明治生命館の中で特別な日のフレンチ']]){
  data[i].splice(2,4,n,t,photos[i][1],'掲載情報');meta[i][0]=null
 }
-function cover(i){
- if(!photos[i])return ''
- const [src,link]=photos[i]
- return '<a class="cover" target="_blank" rel="noopener noreferrer" href="'+safe(link)+'" aria-label="'+safe(data[i][2])+'の写真を拡大" onclick="return enlarge(event,'+i+')"><img loading="'+(firstPhotos.has(i)?'eager':'lazy')+'" referrerpolicy="no-referrer" src="'+safe(src)+'" alt="'+safe(data[i][2])+'の掲載写真" onerror="this.parentNode.classList.add(&quot;missing&quot;);this.remove()"><span>⤢</span></a>'
-}
 let firstPhotos=new Set()
-function enlarge(e,i){
- if(e.currentTarget.classList.contains('missing'))return true
- $('bigPic').src=photos[i][0];$('bigPic').alt=$('picName').textContent=data[i][2]
- $('credit').href=photos[i][1];$('viewer').showModal();return false
-}
 
 
 const creators=['東京一人旅男子','@tokyo__date','@tokyo.sakaba____'],features={198:[1,'https://hamoni.jp/shop/dHPFh6dV4OJmgYym2GMu?source_post_id=SAN36CJdhHjq76JD0X9D']},extraStations=[["東あずま", "ひがしあずま", 35.7072, 139.8274], ["下北沢", "しもきたざわ", 35.6613, 139.6664], ["神谷町", "かみやちょう", 35.6629, 139.7452], ["押上", "おしあげ", 35.7107, 139.8129], ["二子玉川", "ふたこたまがわ", 35.6114, 139.6266], ["三軒茶屋", "さんげんぢゃや", 35.6437, 139.6691], ["中目黒", "なかめぐろ", 35.6442, 139.6991]]

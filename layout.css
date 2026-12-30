@@ -851,8 +851,7 @@
     border-radius: 10px;
   }
   #railBox[open],
-  #editor[open],
-  #viewer[open] {
+  #editor[open] {
     border-radius: 18px;
   }
   @media (min-width: 921px) {
