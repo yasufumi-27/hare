@@ -1462,12 +1462,13 @@
       transform: scaleX(var(--nudge)) scale(.88);
     }
   }
-  .tuner button:hover,
-  .tuner button:focus-visible {
-    background: #fff4d8;
-    color: #123336;
+  #spin:active {
+    color: #ffda91;
   }
   #spin {
+    background: transparent;
+    box-shadow: none;
+    color: #fff7df;
     grid-column: 2;
     grid-row: 1;
     text-decoration: underline;
