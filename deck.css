@@ -426,3 +426,27 @@
     }
   }
 }
+
+#spot .likePulse {
+  position: absolute;
+  z-index: 6;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  pointer-events: none;
+  color: #e94a43;
+  font: 84px/1 system-ui;
+  text-shadow: 0 2px 12px #4c19153d;
+  -webkit-text-stroke: 3px white;
+}
+@media (prefers-reduced-motion: no-preference) {
+  #spot .likePulse {
+    animation: likePulse 620ms ease-out both;
+  }
+  @keyframes likePulse {
+    0% { scale: .5; opacity: 0; }
+    32% { scale: 1.12; opacity: 1; }
+    55% { scale: 1; opacity: 1; }
+    100% { scale: .92; opacity: 0; }
+  }
+}

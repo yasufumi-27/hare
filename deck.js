@@ -16,6 +16,24 @@ const openSpot = (() => {
     origin,
     animationId = 0;
 
+  let tap;
+  function clearTap() {
+    clearTimeout(tap?.timer);
+    tap = null;
+  }
+
+  function likeCard(card) {
+    const bookmark = card.querySelector(".bookmark");
+    if (bookmark.getAttribute("aria-pressed") !== "true") bookmark.click();
+    card.querySelector(".likePulse")?.remove();
+    const heart = document.createElement("span");
+    heart.className = "likePulse";
+    heart.setAttribute("aria-hidden", "true");
+    heart.textContent = "♥";
+    card.append(heart);
+    setTimeout(() => heart.remove(), 650);
+  }
+
   function makeCard(pos) {
     const index = order[pos];
     const [stationIndex, category, name, text] = data[index];
@@ -156,6 +174,7 @@ const openSpot = (() => {
 
   function turn(direction) {
     if (moving || closing || !dialog.open) return;
+    clearTap();
     for (const card of stack.children)
       card.getAnimations().forEach((a) => a.finish());
     if (at + direction < 0 || at + direction >= order.length) direction = 0;
@@ -229,6 +248,7 @@ const openSpot = (() => {
   }
   function close() {
     if (closing) return;
+    clearTap();
     closing = true;
     gesture = null;
     if (reduced.matches) {
@@ -254,6 +274,7 @@ const openSpot = (() => {
     close();
   });
   dialog.addEventListener("close", () => {
+    clearTap();
     animationId++;
     moving = closing = suppressClick = false;
     gesture = null;
@@ -299,6 +320,7 @@ const openSpot = (() => {
         gesture = null;
         return;
       }
+      clearTap();
       gesture.drag = true;
       suppressClick = true;
       stack.setPointerCapture(e.pointerId);
@@ -325,7 +347,45 @@ const openSpot = (() => {
       if ((suppressClick && e.detail !== 0) || moving || closing) {
         e.preventDefault();
         e.stopPropagation();
+        return;
       }
+      // Preserve keyboard activation, modified links and synthetic clicks.
+      if (
+        !e.detail ||
+        e.ctrlKey ||
+        e.metaKey ||
+        e.shiftKey ||
+        e.altKey ||
+        !current.contains(e.target)
+      )
+        return;
+
+      const x = e.clientX,
+        y = e.clientY;
+      const twice =
+        tap &&
+        performance.now() - tap.time <= 320 &&
+        Math.hypot(x - tap.x, y - tap.y) <= 36;
+      clearTap();
+      if (twice) {
+        e.preventDefault();
+        e.stopPropagation();
+        likeCard(current);
+        return;
+      }
+
+      tap = { x, y, time: performance.now() };
+      const control = e.target.closest("a,button");
+      // An empty heart can be filled immediately. Wait for the second tap
+      // before following a link, removing a like or activating other controls.
+      if (!control || control.matches('.bookmark[aria-pressed="false"]'))
+        return;
+      e.preventDefault();
+      e.stopPropagation();
+      tap.timer = setTimeout(() => {
+        tap = null;
+        if (dialog.open && current.contains(control)) control.click();
+      }, 320);
     },
     true,
   );
