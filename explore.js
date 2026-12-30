@@ -46,7 +46,38 @@ function show(test, active) {
     ? n + " 件のデート候補"
     : "見つかりませんでした。別の言葉で検索してみてください。";
 }
+function showFinder() {
+  q.value = "";
+  showHints();
+  document.querySelector("#finder").showModal();
+  q.focus();
+}
+function showHints() {
+  const hints = document.querySelector("#hints");
+  const term = q.value.trim().normalize("NFKC").toLowerCase();
+  document.querySelector("#shortcuts").hidden = !!term;
+  hints.replaceChildren();
+  if (!term) return;
+  const found = cards.filter((card) =>
+    card.textContent.normalize("NFKC").toLowerCase().includes(term),
+  );
+  for (const card of found.slice(0, 8)) {
+    const b = document.createElement("button");
+    b.textContent =
+      card.querySelector("h2").textContent +
+      "　" +
+      prefs[cards.indexOf(card)].textContent;
+    b.onclick = () => {
+      show((c) => c === card);
+      reveal();
+    };
+    hints.append(b);
+  }
+  if (!found.length) hints.textContent = "該当するスポットがありません";
+}
 function reveal() {
+  document.querySelector("#finder").close();
+
   results.tabIndex = -1;
   results.focus({ preventScroll: true });
   results.scrollIntoView({ block: "start" });
@@ -79,18 +110,17 @@ buttons.forEach(
       reveal();
     }),
 );
-q.oninput = () => {
+q.oninput = showHints;
+function filterSearch() {
   const term = q.value.trim().normalize("NFKC").toLowerCase();
   show(
     (card) => card.textContent.normalize("NFKC").toLowerCase().includes(term),
     term ? null : themes[0],
   );
-  document.querySelector("#find button").textContent = term
-    ? cards.filter((c) => !c.hidden).length + "件"
-    : "検索";
-};
+}
 document.querySelector("#find").onsubmit = (e) => {
   e.preventDefault();
+  filterSearch();
   q.blur();
   reveal();
 };
@@ -98,7 +128,7 @@ show(() => true, themes[0]);
 const switcher = document.querySelector("#switch");
 switcher.onclick = () => {
   const mapped = switcher.closest("section").classList.toggle("mapped");
-  switcher.textContent = mapped ? "地域一覧" : "地図表示";
+  switcher.textContent = mapped ? "都道府県一覧に戻る" : "日本地図から選ぶ　›";
   switcher.setAttribute("aria-pressed", mapped);
   if (mapped) {
     const map = document.querySelector("main");
@@ -182,3 +212,9 @@ drum.onpointermove = (e) => {
 drum.onlostpointercapture = () => {
   startX = null;
 };
+document.querySelector("#finder").addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && !event.isComposing) {
+    event.preventDefault();
+    event.currentTarget.close();
+  }
+});

@@ -723,61 +723,59 @@ article .shoptext{min-width:0;padding:0;background:none;color:inherit;isolation:
 #localOptions{font-size:13px;padding:12px;border:1px solid #dfdfd1;background:#fff;border-radius:12px;margin-bottom:12px}#localOptions select{width:auto;padding:6px;font-size:13px}#localOptions a{color:#176451;text-decoration:underline}
 #suggest{z-index:15}#suggest button{font-size:13px}#suggest button small{display:block;letter-spacing:0;color:#51635c;font-weight:400}
 @media(max-width:470px){#railbody{padding:10px}#lineList,#stopGrid{grid-template-columns:1fr 1fr}#companies button{padding:6px 9px}#railBox{width:96vw;max-width:96vw}}
-</style><style>article .outs{display:flex;flex-wrap:wrap;gap:7px;margin:6px 0 16px}article .outs a{font-size:13px;background:#ebf4e9;border-radius:8px;border:0;padding:7px;margin:0}article .newhere{font-size:15px;margin:auto;color:#164d41;background:#ffddc9;padding:13px;border-radius:10px}</style><link rel="icon" href="pin.svg"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="layout.css"><body class="rail">
-<div class="carriage"><header class="mast"><a class="brand" href="index.html">ふたりの地図</a><div class="menu" role="navigation" aria-label="エリア"><a href="index.html">全国</a><a href="Kanto.html">関東</a><a href="Tokyo.html" aria-current="page">東京</a></div><button id="saved"></button></header></div><main class="workspace">
+</style><style>article .outs{display:flex;flex-wrap:wrap;gap:7px;margin:6px 0 16px}article .outs a{font-size:13px;background:#ebf4e9;border-radius:8px;border:0;padding:7px;margin:0}article .newhere{font-size:15px;margin:auto;color:#164d41;background:#ffddc9;padding:13px;border-radius:10px}</style><link rel="icon" href="pin.svg"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="layout.css"><link rel="stylesheet" href="focus.css"><body class="rail">
+<div class="carriage"><header class="mast"><a class="brand" href="index.html">ふたりの地図</a><div class="menu" role="navigation" aria-label="エリア"><a href="index.html">全国</a><a href="Kanto.html">関東</a><a href="Tokyo.html" aria-current="page">東京</a></div><button id="saved" aria-label="保存した場所"></button><button id="add" aria-label="おすすめを投稿">＋ 投稿</button></header></div><main class="workspace">
 <h1 class="sr">東京のデートスポット</h1>
 <div id="conditions" class="controls">
-<div id="search"><input id="q" type="search" placeholder="駅名を検索（例：しぶや）" aria-label="東京の駅名" autocomplete="off"><div id="suggest"></div></div>
-<button id="browse" onclick="openRail()">路線・駅</button>
-<button id="refine" aria-label="予算・キーワードで絞り込み" aria-haspopup="dialog" onclick="el('sheet').showModal();el('sheet').scrollTop=0">絞り込み</button>
-<button id="add">＋ 投稿</button>
+<button class="openSearch" id="launch" aria-haspopup="dialog" onclick="showFinder()">駅名・スポット名で探す</button>
+<button id="refine" aria-label="絞り込み" aria-haspopup="dialog" onclick="el('sheet').showModal();el('sheet').scrollTop=0">絞り込み</button>
 </div>
-<nav aria-label="カテゴリー"></nav>
+<dialog id="finder" aria-label="行き先を探す">
+<div class="sheetTop"><strong>行き先を探す</strong><button onclick="el('finder').close()">閉じる ×</button></div>
+<div id="search"><input id="q" type="search" autofocus placeholder="駅名・スポット名・キーワード" aria-label="駅名・スポット名・キーワード" autocomplete="off" enterkeyhint="search"></div>
+<div id="suggest"></div>
+<div id="shortcuts"><button id="clearQuery" hidden>検索ワードをクリア</button>
+<button id="browse" onclick="el('finder').close();openRail()">路線・駅から選ぶ　›</button>
+<button id="nearMe" onclick="el('finder').close();showMap();el('here').click()">現在地から探す　›</button>
+</div></dialog>
+<div class="heading"><h2 id="title"></h2><button id="mode" onclick="toggleMap()">地図</button></div>
+<div id="status" role="status"></div>
 <div class="split">
 <div class="atlas">
 <div class="bar"><button id="scope">選択駅</button><button id="area" aria-label="地図内">地図内</button><button id="every">全駅</button></div>
 <div id="map"></div>
-<div class="legend"><span><span style="color:#315cb8">● 選択駅</span> ● スポット　<span style="color:#b14732">■ 駅別の件数</span></span><button id="here">◎ 現在地周辺</button></div>
-<div style="font-size:12px;color:#52655f">丸い数字を押すと拡大。「地図内」で表示範囲に絞れます。</div><div id="status" role="status"></div>
-
-</div>
-<div class="matches">
-<div class="heading"><h2 id="title"></h2><button id="jump" onclick="(document.querySelector('article:has(.cover)')||el('title')).scrollIntoView()"></button>
-</div>
+<div class="mapActions"><button id="here">◎ 現在地</button><button onclick="el('helpMap').showModal()">地図の見方</button></div>
+<dialog id="helpMap" aria-label="地図の見方"><div class="sheetTop"><strong>地図の見方</strong><button onclick="el('helpMap').close()">閉じる ×</button></div>
+<p>青い点は選択駅、緑の点はスポット、赤い四角は駅ごとの件数です。</p><p>丸い数字を押すと拡大します。「地図内」を選ぶと、表示範囲にある候補だけを探せます。</p></dialog>
+</div><div class="matches">
 <div id="chosen"></div>
 <div id="cards"></div>
 </div>
 </div>
-<div class="dock" hidden><a href="#conditions">↑ 検索</a><a href="#map">地図</a><button onclick="el('refine').click()">絞り込み</button></div>
-<script>
-new IntersectionObserver(([entry])=>{
- document.querySelector('.dock').hidden = entry.isIntersecting || entry.boundingClientRect.top>0
-}).observe(document.querySelector('.heading'))
-</script>
 <dialog id="sheet" aria-label="絞り込み">
 <div class="sheetTop"><strong>絞り込み</strong><button onclick="el('sheet').close()">閉じる ×</button></div>
-<div id="filters">
-<input id="key" type="search" placeholder="店名・キーワード（例：夜景、焼肉）" aria-label="店名・キーワード">
+<select id="category" aria-label="カテゴリー" onchange="cat=Number(this.value);render()"></select><div id="filters">
+<input id="key" type="search" placeholder="候補の中から検索" aria-label="店名・キーワード">
 <select id="cost" aria-label="一人の予算"><option value="">予算すべて</option><option value="1">〜999円</option><option value="2">1,000〜2,999円</option><option value="3">3,000〜5,999円</option><option value="4">6,000円〜</option></select>
-<select id="kind" aria-label="おすすめの条件"><option value="">条件すべて</option><option>自分の投稿</option><option>SNSで話題</option><option>デート口コミ</option><option>個別ピンあり</option></select>
+<select id="kind" aria-label="おすすめの条件"><option value="">こだわり条件</option><option>自分の投稿</option><option>SNSで話題</option><option>デート口コミ</option><option>個別ピンあり</option></select>
 </div>
 
-<div id="budget"><div><strong id="budgetTitle"></strong><small>1人分・複数選択可</small></div><div id="bands"></div></div>
-<div class="legend"><span>1人分の目安。推定は実際の料金と異なる場合があります。</span><button id="reset">条件をクリア</button></div>
+<details id="budget"><summary><strong id="budgetTitle"></strong></summary><div id="bands"></div></details>
+<div class="legend"><button id="reset">条件をクリア</button><button id="jump" onclick="jumpPhoto()"></button></div><details id="extra"><summary>駅・周辺の設定</summary>
 
 <div id="localOptions"></div>
 <details id="all"><summary id="lineTitle"></summary><div id="stations"></div></details>
 
 
-<div id="near"></div>
-<button id="showCount" onclick="el('sheet').close();el('title').scrollIntoView({block:'start'})"></button>
+<div id="near"></div></details>
+<button id="showCount" onclick="el('sheet').close();showList()"></button>
 </dialog>
-<dialog id="viewer"><div class="legend"><strong id="picName"></strong><button onclick="el('viewer').close()">閉じる ✕</button></div><img id="bigPic" referrerpolicy="no-referrer"><a id="credit" target="_blank" rel="noreferrer">写真の掲載元を開く ↗</a></dialog><dialog id="railBox">
+<dialog id="spot" aria-labelledby="spotName"><div class="sheetTop"><strong id="spotName"></strong><button onclick="el('spot').close()">閉じる ×</button></div><div id="spotBody"></div></dialog><dialog id="viewer"><div class="legend"><strong id="picName"></strong><button onclick="el('viewer').close()">閉じる ✕</button></div><img id="bigPic" referrerpolicy="no-referrer"><a id="credit" target="_blank" rel="noreferrer">写真の掲載元を開く ↗</a></dialog><dialog id="railBox">
 <div class="railhead"><strong>沿線・駅から探す</strong><button onclick="$('railBox').close()">閉じる ✕</button></div>
 <div id="railbody">
-<p>東京都内の駅が対象です。路線を切り替えても選択した駅は残ります。</p>
-<input id="lineQ" placeholder="路線名で検索　例：東横線" type="search" aria-label="路線名で検索">
-<div id="companies"></div>
+
+<input id="lineQ" placeholder="路線名で検索" type="search" aria-label="路線名で検索">
+<select id="companies" aria-label="鉄道会社" onchange="pickOperator(this.value)"></select>
 <div id="lineList"></div>
 <div id="railStops"></div>
 </div>
@@ -794,7 +792,7 @@ new IntersectionObserver(([entry])=>{
 <p>個人情報やURLは載せず、ご自身の感想だけをお書きください。</p>
 <button id="submit">投稿する</button><p id="warning" role="alert"></p>
 </form></dialog>
-<aside id="note"></aside><details><summary>路線・駅データの出典</summary><a href="https://github.com/TrainLCD/StationAPI" target="_blank" rel="noopener">TrainLCD StationAPI</a> の駅・路線データを加工。<pre style="white-space:pre-wrap">MIT License
+<details><summary>掲載情報について</summary><aside id="note"></aside></details><details><summary>路線・駅データの出典</summary><a href="https://github.com/TrainLCD/StationAPI" target="_blank" rel="noopener">TrainLCD StationAPI</a> の駅・路線データを加工。<pre style="white-space:pre-wrap">MIT License
 
 Copyright (c) 2019 TinyKitten
 
@@ -902,14 +900,14 @@ async function post(e){
  if(online){const r=await fetch('/api/posts',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(p)});if(!r.ok)throw Error(r.status===409?'同じ内容がすでに投稿されています。':r.status===429?'少し時間をおいてください。':'投稿を保存できませんでした。位置と入力内容を確認してください。')
  let o=await r.json();owners[o.id]=o.secret;try{localStorage.hare_myPosts=JSON.stringify(owners)}catch{}
  }else{localStorage.hare_ownSpots=JSON.stringify([{...p,id:Date.now()},...local]);local.splice(0,local.length,...get('hare_ownSpots',[]))}
- $('editor').close();await refresh();choose(p.station);$('reset').click();msg(online?'おすすめを共有しました。':'このブラウザに追加しました。');$('title').scrollIntoView()
+ $('editor').close();await refresh();choose(p.station);$('reset').click();msg(online?'おすすめを共有しました。':'このブラウザに追加しました。');showList()
  }catch(err){$('warning').textContent=err.message}finally{$('submit').disabled=false}
 }
 async function removeSpot(id){
  if(!confirm('この投稿を削除しますか？'))return
  try{if(online){let r=await fetch('/api/posts',{method:'DELETE',headers:{'Content-Type':'application/json'},body:JSON.stringify({id,secret:owners[id]})});if(!(await r.json()).ok)throw Error()}
  else{local.splice(local.findIndex(x=>x.id===id),1);localStorage.hare_ownSpots=JSON.stringify(local)}
- await refresh();msg('削除しました。')}catch{msg('削除できませんでした。')}
+ $('spot').close();await refresh();msg('削除しました。')}catch{msg('削除できませんでした。')}
 }
 meta[328]=[meta[328]?.[0]||null,'昼 1,000〜1,999円',2];data[328][4]='https://tabelog.com/tokyo/A1308/A130802/13002143/';data[328][5]='参考予算'
 meta[369]=[meta[369]?.[0]||null,'1,000〜1,999円',2];data[369][4]='https://tabelog.com/tokyo/A1310/A131002/13137455/?cid=faq_business_hours';data[369][5]='参考予算'
@@ -997,16 +995,17 @@ function openRail(){if(el('sheet').open)el('sheet').close();
 function pickOperator(g){operator=g;$('lineQ').value='';draftLine=railData.findIndex(x=>x[0]===g);paintLines()}
 function paintLines(){
  const text=lineKey($('lineQ').value)
- $('companies').innerHTML=groupNames.map(g=>'<button class="'+(!text&&operator===g?'active':'')+'" onclick="pickOperator(this.textContent)">'+g+'</button>').join('')
+ $('companies').hidden=!!text
+ $('companies').innerHTML=groupNames.map(g=>'<option '+(operator===g?'selected':'')+'>'+safe(g)+'</option>').join('')
  const ids=railData.flatMap(([g,n],l)=>((text?(lineKey(n).includes(text)||lineKey(n.replace('東京メトロ','').replace('JR','')).includes(text)):g===operator)?[l]:[]))
  if(!ids.includes(draftLine))draftLine=ids[0]??-1
  $('lineList').innerHTML=ids.map(l=>'<button class="'+(l===draftLine?'active':'')+'" style="--t:'+railData[l][2]+'" onclick="selectLine('+l+')">'+names[l]+'</button>').join('')||'<p>該当する路線がありません。</p>'
  paintStops()
 }
-function selectLine(l){draftLine=l;paintLines();$('railStops').scrollIntoView({block:'start'})}
+function selectLine(l){draftLine=l;paintLines();$('lineQ').blur();$('railStops').scrollIntoView({block:'start'})}
 function paintStops(){
  const l=draftLine
- $('railStops').innerHTML=l<0?'':'<strong style="--t:'+railData[l][2]+'">'+names[l]+'（'+lines[l].length+'駅）</strong><div class="legend"><span>都内の駅のみ・支線を含む</span><button onclick="toggleRoute()">この路線を一括選択／解除</button></div><div id="stopGrid">'+lines[l].map(n=>{
+ $('railStops').innerHTML=l<0?'':'<strong style="--t:'+railData[l][2]+'">'+names[l]+'（'+lines[l].length+'駅）</strong><div class="legend"><span>都内の駅のみ・支線を含む</span><button onclick="toggleRoute()">全駅を選択・解除</button></div><div id="stopGrid">'+lines[l].map(n=>{
   let i=st.indexOf(n)
   return '<label><input type="checkbox" '+(draft.has(i)?'checked':'')+' onchange="toggleStop('+i+',this.checked)">'+n+'</label>'}).join('')+'</div>'
  paintBasket()
@@ -1022,7 +1021,7 @@ function applyStops(){
  chosen=new Set(draft);station=[...chosen].find(i=>memberships[i].includes(draftLine))??[...chosen][0]
  line=memberships[station].includes(draftLine)?draftLine:memberships[station][0]
  $('railBox').close();q.value='';suggest.innerHTML='';$('all').open=false
- viewSelection()
+ $('key').value='';viewSelection();showList()
 }
 function viewSelection(){
  fav=range=everywhere=false
@@ -1073,7 +1072,7 @@ function toggleBand(n){
 }
 function pricePanel(rows){
  const chosen=currentBudget()
- $('budgetTitle').textContent=(fav?'保存した場所':range?'地図内':everywhere?'全駅':pickedName())+'の予算'
+ $('budgetTitle').textContent='1人分の予算'+(chosen.size?'（'+chosen.size+'件選択）':'')
  $('bands').innerHTML=[-1,1,2,3,4,0].filter(n=>n!==0||chosen.has(0)||rows.some(x=>!band(x))).map(n=>{
  const label=n<0?'すべて':n===0?'予算未登録':$('cost').options[n].text
  const count=n<0?rows.length:rows.filter(x=>band(x)===n).length
@@ -1102,23 +1101,27 @@ function pins(b){
  const count=items.length,sz=at?30:count>1?30:24
  let marker=L.marker(p,{title:at?st[data[items[0]][0]]+'駅周辺':data[items[0]][2],icon:L.divIcon({className:at?'hub':'dot',html:at?String(count):count>1?'＋':'',iconSize:[sz,sz]})}).addTo(layer)
  marker.bindPopup(()=>{let box=document.createElement('div');box.style.cssText='max-height:145px;overflow:auto';if(at)box.textContent=st[data[items[0]][0]]+'駅周辺（店舗位置未登録）'
- items.forEach(i=>{let x=document.createElement('button');x.style.cssText='display:block;padding:7px;text-align:left';x.textContent=data[i][2]+' ↓';x.onclick=()=>{let a=$('row'+i);a.scrollIntoView({block:'center'});if(!matchMedia('(prefers-reduced-motion: reduce)').matches)a.animate([{background:'#ffe2c7'},{background:'white'}],1400)};box.append(x)});return box},{autoPan:false})
+ items.forEach(i=>{let x=document.createElement('button');x.style.cssText='display:block;padding:7px;text-align:left';x.textContent=data[i][2]+' ↓';x.onclick=()=>{showList(false);let a=$('row'+i);a.scrollIntoView({block:'center'});if(!matchMedia('(prefers-reduced-motion: reduce)').matches)a.animate([{background:'#ffe2c7'},{background:'white'}],1400)};box.append(x)});return box},{autoPan:false})
  }
+}
+function detailsFor(index){
+ const [i,c,n,t,url,tag]=data[index],query=encodeURIComponent('東京都 '+n+(n.includes(st[i])?'':' '+st[i].split('〈')[0]+'駅'))
+ return '<footer>'+sourceLink(index)+(url?'<a target="_blank" rel="noopener" href="'+url+'">'+tag+' ↗</a>':'')+'<a target="_blank" rel="noopener" href="https://www.google.com/search?q='+query+'+公式">詳細検索</a><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query='+query+'">地図・口コミ ↗</a></footer>'
 }
 function more(i){
  let [p,c,b,id]=meta[i]||[]
  let budget=c||(b?$('cost').options[b].text:'予算未登録')
  return '<p class="prices">'+(distances.has(i)?'選択駅から約'+distances.get(i).toLocaleString()+' m　':'')+(id?'自分の投稿　':'')+(budget?'<strong class="money">'+(updates[i]?.[2]?'推定　':id?'投稿予算　':'参考　')+safe(budget)+'</strong>　':'')+(p?'<button style="font-size:13px" onclick="pointTo('+i+')">位置を表示</button>':'駅周辺の候補')+(id&&(!online||owners[id])?'　<button style="font-size:13px" onclick="removeSpot('+id+')">削除</button>':'')+'</p>'
 }
-function pointTo(i){map.setView(meta[i][0],17,{animate:false});$('map').scrollIntoView({block:'center'})}
+function pointTo(i){$('spot').close();showMap();map.setView(meta[i][0],17,{animate:false});$('map').scrollIntoView({block:'center'})}
 
 function sync(i){if(!lines[line].includes(st[i]))line=lines.findIndex(x=>x.includes(st[i]))}
 function change(l){line=l;choose(lines[l].includes(st[station])?station:st.indexOf(lines[l][0]));el("all").open=true}
 function choose(i){if(el('sheet').open)el('sheet').close();chosen=new Set([i]);sync(i);station=i;fav=false;everywhere=false;range=false;map.setView(locs[i],14,{animate:false});q.value='';suggest.innerHTML='';el('all').open=false;q.blur();render()}
-function save(i){let n=data[i][2];likes.has(n)?likes.delete(n):likes.add(n);try{localStorage.hare_tokyoLikes=JSON.stringify([...likes])}catch{alert('このブラウザでは今回のみ保存できます')}render()}
-saved.onclick=()=>{fav=!fav;cat=-1;suggest.innerHTML='';q.value='';el('all').open=false;render()}
+function save(i){const keyboard=document.activeElement?.classList.contains('like');let n=data[i][2];likes.has(n)?likes.delete(n):likes.add(n);try{localStorage.hare_tokyoLikes=JSON.stringify([...likes])}catch{alert('このブラウザでは今回のみ保存できます')}render();if(keyboard)$('row'+i)?.querySelector('.like')?.focus({preventScroll:true})}
+saved.onclick=()=>{showList();fav=!fav;cat=-1;suggest.innerHTML='';q.value='';el('all').open=false;render()}
 function render(){
-saved.className=fav?'active':'';saved.textContent='♡ 保存 '+likes.size
+saved.className=fav?'active':'';saved.textContent=fav?'♥':'♡';saved.setAttribute('aria-label','保存した場所 '+likes.size+'件')
 const route=lines[line],pos=route.indexOf(st[station])
 nearby();
 el('lineTitle').textContent=names[line]+'の'+route.length+'駅から選ぶ'
@@ -1126,37 +1129,27 @@ el('stations').innerHTML=route.map((s)=>'<button class="'+(placeMode()&&chosen.h
 let a=data.filter(([i,c,n],idx)=>fav?likes.has(n)&&data.findIndex(r=>r[2]===n)===idx:everywhere?true:range?map.getBounds().contains(meta[idx]?.[0]||locs[i]):chosen.has(i)||distances.has(idx)).filter(filterRow).sort((x,y)=>(distances.get(data.indexOf(x))??-1)-(distances.get(data.indexOf(y))??-1)||Number(y[5]==='自分の投稿')-Number(x[5]==='自分の投稿')||Number(data.indexOf(y)>=709&&!!features[data.indexOf(y)])-Number(data.indexOf(x)>=709&&!!features[data.indexOf(x)])||Number(!!features[data.indexOf(y)])-Number(!!features[data.indexOf(x)])||Number(y[5]==="SNSで話題"||y[5]==="デート口コミ")-Number(x[5]==="SNSで話題"||x[5]==="デート口コミ")),b=pricePanel(a.filter(x=>cat<0||x[1]==cat))
 localView(b);pins(b);el('near').innerHTML=fav||everywhere||range||chosen.size>1||[4,5,7,11,15,25,44,57,65,72,73,48].includes(line)?'':[pos-1,pos+1].map(p=>st.indexOf(route[line===0?(p+30)%30:p])).map((i,j)=>i<0?'':'<button onclick="choose('+i+')">'+(j?'':'← ')+st[i]+(j?' →':'')+'</button>').join('')
 el('title').innerHTML=(fav?'保存した場所':everywhere?'全651駅':range?'地図内の候補':pickedName())+'<span>'+b.length+'件</span>'
-document.querySelector('nav').innerHTML=['すべて',...cats].map((s,i)=>'<button class="'+(i-1==cat?'active':'')+'" onclick="cat='+(i-1)+';render()">'+s+'</button>').join('')
+$('category').innerHTML=['カテゴリーすべて',...cats].map((s,i)=>'<option value="'+(i-1)+'" '+(i-1===cat?'selected':'')+'>'+s+'</option>').join('')
 firstPhotos=new Set(b.filter(x=>photos[data.indexOf(x)]).slice(0,6).map(x=>data.indexOf(x)))
 const photoCount=b.filter(x=>photos[data.indexOf(x)]).length
 
 $('showCount').textContent=b.length+'件の候補を見る'
-const filterCount=currentBudget().size+Number(!!$('key').value)+Number(!!$('kind').value)
+const filterCount=Number(cat!==-1)+currentBudget().size+Number(!!$('key').value)+Number(!!$('kind').value)
 $('refine').textContent='絞り込み'+(filterCount?' ('+filterCount+')':'')
-$('jump').textContent=photoCount?'写真あり '+photoCount+'件 ↓':'一覧へ ↓'
-if(placeMode()&&chosen.size===1){
- const changeStop=document.createElement('button')
- changeStop.textContent='変更'
- changeStop.onclick=openRail
- changeStop.className='changeStop'
- el('title').append(changeStop)
-}
-el('cards').innerHTML=b.map(row=>{let [i,c,n,t,url,tag]=row,query=encodeURIComponent('東京都 '+n+(n.includes(st[i])?'':' '+st[i].split('〈')[0]+'駅')),on=likes.has(n);return '<article id="row'+data.indexOf(row)+'"><div class="meta"><b style="--bg:'+['#ffe6d8','#f4e9cb','#dcece3','#e1e8f7'][c]+'">'+cats[c]+'</b>'+st[i]+'駅<button aria-label="'+(on?'保存解除':'保存')+'" onclick="save('+data.indexOf(row)+')">'+(on?'♥':'♡')+'</button></div><div class="shopline">'+cover(data.indexOf(row))+'<section class="shoptext"><h3>'+safe(n)+'</h3><p>'+safe(t)+'</p></section></div>'+more(data.indexOf(row))+'<footer>'+sourceLink(data.indexOf(row))+(url?'<a target="_blank" rel="noopener" href="'+url+'">'+tag+' ↗</a>':'')+'<a target="_blank" rel="noopener" href="https://www.google.com/search?q='+query+'+公式">詳細検索</a><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query='+query+'">地図・口コミ ↗</a></footer></article>'}).join('')||emptyRail()
+$('jump').hidden=!photoCount
+$('jump').textContent='写真付きの候補へ'
+$('launch').textContent=$('key').value.trim()||'駅名・スポット名で探す'
+el('cards').innerHTML=b.map(row=>spotRow(data.indexOf(row))).join('')||emptyRail()
 for(const control of document.querySelectorAll('#saved,#regions button,.bar button:not(#add),nav button,#bands button,#stations button')) control.setAttribute('aria-pressed',control.classList.contains('active'))
 el('note').textContent='SNSの紹介記録はHAMONI・ReelsMap・SparkRadar・InstaStatistics・DocentPro・Lemon8の公開情報に基づき、PR投稿も含みます。今回の追加候補には食べログと東京都公園協会の掲載情報も使用しています。「参考」は掲載情報、「推定」は業態や利用内容からの目安です。価格帯は下限で分類。散策は買い物・飲食代を含みません。写真は各掲載元のもので、現在のメニューや予算例と異なる場合があります。　東京版 β　｜　85路線区分・651駅・延べ'+data.length+'件（飲食 '+data.filter(x=>x[1]<2).length+'件）　東京都内の駅が対象。路線ごとの駅一覧は支線を含み、都外の途中駅を省略しています。駅からバス移動や長めの散歩が必要な候補も含みます。紹介記事や口コミは掲載当時の情報です。地図検索はピンのない候補を駅の概算位置で判定します。予算は駅ごとに選択でき、ページを開いている間は選択が残ります。営業状況・予約・駅からの距離は出発前にご確認ください。保存先はこのブラウザです。'
 }
 function norm(s){return s.normalize('NFKC').toLowerCase().replace(/[ァ-ヶ]/g,x=>String.fromCharCode(x.charCodeAt(0)-96)).replace(/[ヶけがゖ]/g,'が').replace(/[っつ]/g,'つ').replace(/[〈〉（）()・\s]/g,'').replace(/麴/g,'麹')}
-function search(){
+function findStations(){
  let v=norm(q.value).replace(/駅$/,'').replace(/えき$/,'')
  const keys=i=>[norm(st[i]),norm(read[i]),norm(st[i].split(/[〈（]/)[0])]
  const rank=i=>st[i]===q.value.trim().replace(/駅$/,'')?-1:keys(i).includes(v)?0:keys(i).some(k=>k.startsWith(v))?1:2
  let matches=st.map((_,i)=>i).filter(i=>keys(i).some(k=>k.includes(v))).sort((a,b)=>rank(a)-rank(b)||st[a].length-st[b].length)
- suggest.innerHTML=!v?'':matches.slice(0,40).map(i=>'<button onclick="choose('+i+')">'+st[i]+'駅<small>'+memberships[i].map(l=>names[l]).join('・')+'</small></button>').join('')||'<button onclick="suggest.innerHTML=\'\';openRail()">該当なし　路線から選ぶ</button>'
- if(v&&(matches.length===1||matches.length&&rank(matches[0])<=0)){
- let i=matches[0];chosen=new Set([i]);sync(i);station=i;fav=range=everywhere=false;map.setView(locs[i],14,{animate:false});render()
- }
- return matches
+ return v?matches:[]
 }
-q.oninput=search;q.onfocus=search;q.onkeydown=e=>{if(e.isComposing)return;if(e.key==='Enter'&&q.value){let x=search();if(x.length)choose(x[0])}if(e.key==='Escape')suggest.innerHTML=''}
-document.addEventListener('click',e=>{if(!e.target.closest('#search'))suggest.innerHTML=''});init();render()
+</script><script src="search.js"></script><script>init();render()
 </script></body></html>

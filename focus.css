@@ -1,0 +1,874 @@
+@media screen {
+  body.home,
+  body.rail {
+    background: #fcfbf7;
+  }
+  .rail .workspace,
+  .rail .mast {
+    max-width: 1360px;
+    padding-inline: clamp(18px, 4vw, 56px);
+  }
+  .rail .mast {
+    gap: 14px;
+    height: 76px;
+  }
+  .rail .carriage #saved,
+  .rail .carriage #add {
+    background: transparent;
+    border: 0;
+    color: #fff8e8;
+    min-width: 48px;
+    margin: 0;
+    font-size: 15px;
+    padding: 0;
+  }
+  .rail .carriage #saved {
+    font-size: 26px;
+  }
+  .rail .carriage #saved.active {
+    color: #ffce80;
+  }
+  .rail .workspace .controls,
+  .home .lookup {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 28px 0;
+    max-width: none;
+    margin: 0;
+    border: 0;
+    background: #fcfbf7;
+  }
+  .rail .workspace .controls {
+    position: sticky;
+    top: 0;
+    z-index: 9;
+  }
+  .openSearch,
+  .workspace .controls #launch,
+  .home .lookup .openSearch {
+    text-align: left;
+    flex: 1;
+    min-width: 0;
+    font: 500 16px/1.5 system-ui;
+    padding: 16px 18px 16px 50px;
+    color: #536766;
+    border: 1px solid #cdd6d2;
+    border-radius: 14px;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    overflow: hidden;
+    background: white
+      url("data:image/svg+xml,%3Csvg viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg' fill='none' stroke='%23143439' stroke-width='2'%3E%3Ccircle cx='10' cy='10' r='7'/%3E%3Cpath d='M15 15L22 22'/%3E%3C/svg%3E")
+      17px center / 21px no-repeat;
+  }
+  .rail .controls #refine {
+    height: 56px;
+    border: 0;
+    background: #e6eeea;
+    border-radius: 14px;
+    font-weight: 650;
+  }
+  .rail .workspace > .heading {
+    margin: 2px 0 16px;
+    min-height: 48px;
+  }
+  .rail .heading #title {
+    font: 700 22px/1.45 system-ui;
+  }
+  .rail .heading #title:before {
+    display: none;
+  }
+  .rail .heading #title span {
+    font-size: 14px;
+    margin-left: 12px;
+    color: #586863;
+  }
+  #mode {
+    display: none;
+  }
+  .rail .split {
+    grid-template-columns: minmax(375px, 43%) 1fr;
+    gap: 4%;
+  }
+  .atlas {
+    top: 116px;
+  }
+  .atlas #map {
+    height: clamp(360px, calc(100dvh - 272px), 800px);
+  }
+  .mapActions {
+    display: flex;
+    justify-content: space-between;
+  }
+  .mapActions button {
+    font-size: 14px;
+    color: #425b57;
+  }
+  #status:not(:empty) {
+    padding: 0 0 12px;
+  }
+  .rail .workspace #cards article[id] {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 48px;
+    column-gap: 12px;
+    align-items: center;
+    padding: 24px 0;
+    border-color: #dce2df;
+    scroll-margin-top: 116px;
+  }
+  .rail .workspace #cards article[id]:has(.cover) {
+    grid-template-columns: clamp(92px, 9vw, 130px) minmax(0, 1fr) 48px;
+    column-gap: 18px;
+  }
+  .rail .workspace #cards article[id] .cover {
+    grid-column: 1;
+    grid-row: 1;
+    display: block;
+    margin: 0;
+    width: 100%;
+    min-height: 0;
+    aspect-ratio: 1;
+    overflow: hidden;
+    border-radius: 14px;
+    align-self: center;
+  }
+  .rail .workspace #cards article[id] .cover.missing {
+    display: grid;
+    place-items: center;
+    background: #ebefec;
+  }
+  .rail .workspace #cards article[id] .cover.missing:before {
+    content: "写真の掲載元 ↗";
+    font-size: 12px;
+  }
+  .cover.missing span,
+  .rail .workspace #cards article[id] .cover span {
+    display: none;
+  }
+  .rail .workspace #cards article[id] .readSpot {
+    display: flex;
+    gap: 8px;
+    flex-direction: column;
+    align-items: start;
+    justify-content: center;
+    min-height: 100px;
+    color: var(--ink);
+    text-align: left;
+    width: 100%;
+    margin: 0;
+    line-height: 1.45;
+  }
+  .readSpot span {
+    display: block;
+    color: #536865;
+    font-size: 14px;
+    font-weight: 400;
+  }
+  .readSpot strong {
+    font-size: 19px;
+    line-height: 1.4;
+    font-weight: 700;
+  }
+  .rail .workspace #cards article[id] .like {
+    color: #536762;
+    font-size: 27px;
+    align-self: start;
+    margin: 0;
+  }
+  .rail .workspace #cards article[id] .like[aria-pressed="true"] {
+    color: var(--red);
+  }
+  .rail .workspace #cards article[id] button:hover {
+    box-shadow: none;
+  }
+  .readSpot:hover strong {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .rail dialog#spot,
+  .rail dialog#finder,
+  .home dialog#finder,
+  .rail dialog#helpMap,
+  .rail dialog#sheet {
+    width: min(520px, 96%);
+    max-height: 88dvh;
+    border: none;
+    padding: 0 24px 24px;
+    border-radius: 22px;
+    background: #fcfbf7;
+    color: var(--ink);
+    overscroll-behavior: contain;
+  }
+  dialog::backdrop {
+    background: #071f22a6;
+  }
+  #spotName {
+    font-size: 20px;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+  }
+  #spotBody .place {
+    font-size: 14px;
+    margin: 0 0 12px;
+    color: #526661;
+  }
+  #spotBody p {
+    font-size: 16px;
+    line-height: 1.8;
+    margin: 18px 0;
+    color: var(--ink);
+    overflow-wrap: anywhere;
+  }
+  #spotBody .cover {
+    display: block;
+    border-radius: 14px;
+    overflow: hidden;
+    position: relative;
+    aspect-ratio: 1.75;
+  }
+  #spotBody .cover.missing {
+    aspect-ratio: auto;
+  }
+  #spotBody .cover.missing:before {
+    content: "掲載元で写真を見る ↗";
+  }
+  #spotBody .money {
+    font-size: 16px;
+  }
+  #spotBody .prices button {
+    font-size: 15px !important;
+    text-decoration: underline;
+  }
+  #spotBody footer {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 18px;
+  }
+  #spotBody footer a {
+    display: flex;
+    align-items: center;
+    min-height: 48px;
+    color: var(--ink);
+    font-size: 14px;
+  }
+  #spotBody footer a:last-child {
+    width: 100%;
+    justify-content: center;
+    border-radius: 12px;
+    background: var(--ink);
+    color: white;
+    font-size: 16px;
+  }
+  dialog .sheetTop {
+    background: #fcfbf7;
+    padding: 14px 0;
+    gap: 12px;
+    margin: 0;
+  }
+  dialog .sheetTop button {
+    flex: none;
+    color: #3d5351;
+    font-size: 14px;
+    padding: 0;
+    background: none;
+  }
+  #finder #search,
+  #finder #find {
+    display: flex;
+    position: static;
+    transform: none;
+    background: white;
+    border: 1px solid #bfcac6;
+    box-shadow: none;
+    width: 100%;
+    max-width: none;
+    padding: 3px;
+    border-radius: 12px;
+    align-items: center;
+    margin: 0 0 14px;
+  }
+  #finder #q,
+  #finder #find input {
+    margin: 0;
+    padding: 10px;
+    font-size: 16px;
+    background: none;
+    border: 0;
+  }
+  #finder #find button {
+    border-radius: 9px;
+  }
+  #finder #suggest,
+  #finder #hints {
+    display: block;
+    position: static;
+    width: 100%;
+    max-height: none;
+    background: none;
+    box-shadow: none;
+    overflow: visible;
+    border-radius: 0;
+  }
+  #finder #suggest button,
+  #hints button,
+  #finder #browse,
+  #finder #nearMe,
+  .stationLinks a {
+    display: block;
+    float: none;
+    white-space: normal;
+    text-align: left;
+    padding: 16px 4px;
+    margin: 0;
+    width: 100%;
+    background: none;
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--ink);
+    border: 0;
+    border-bottom: 1px solid #dce1dd;
+    border-radius: 0;
+    overflow-wrap: anywhere;
+  }
+  #finder #suggest button small {
+    font-size: 13px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  #finder #suggest button:hover,
+  #finder #hints button:hover {
+    background: #edf3ef;
+  }
+  #finder #regions,
+  #finder #prefList {
+    width: 100%;
+    padding: 10px;
+    margin: 14px 0 0;
+    color: var(--ink);
+    font-size: 16px;
+  }
+  #sheet nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    border: none;
+  }
+  #sheet nav button {
+    border: 1px solid #cbd5d1;
+    border-radius: 12px;
+    padding: 8px 13px;
+    font-size: 14px;
+  }
+  #sheet nav button.active {
+    background: var(--ink);
+    color: white;
+    border-color: var(--ink);
+  }
+  #sheet #jump {
+    width: auto;
+    background: none;
+    font-size: 14px;
+  }
+  #sheet #jump[hidden] {
+    display: none;
+  }
+  #sheet #extra {
+    margin-top: 0;
+  }
+  #sheet #budgetTitle {
+    font-size: 15px;
+  }
+  #sheet #showCount {
+    margin-bottom: 0;
+  }
+  .home .lookup {
+    max-width: 680px;
+    margin: auto;
+    padding: 36px 0;
+  }
+  .home #results {
+    padding: 14px 0 40px;
+  }
+  .home #results h2 {
+    margin-bottom: 16px;
+  }
+  .home .stub {
+    min-height: 110px;
+  }
+  .home .tuner {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .home .tuner #spin {
+    grid-row: 2;
+    grid-column: 1;
+    justify-self: center;
+    font-size: 14px;
+  }
+  .home .console {
+    align-items: start;
+  }
+  .home .roll {
+    grid-row: 1;
+  }
+  .home .vista {
+    padding-bottom: 18px;
+  }
+  .home #areas {
+    margin-bottom: 20px;
+  }
+  .home #finder #areas aside {
+    position: static;
+  }
+  .home #finder #areas main {
+    display: none;
+  }
+  .home #finder #areas #switch {
+    display: block;
+    float: none;
+    margin: 4px 0;
+    width: 100%;
+    font-size: 15px;
+    background: transparent;
+    color: var(--ink);
+    text-align: left;
+  }
+  .home #finder #areas:not(.mapped) #prefList {
+    display: block;
+  }
+  .home #finder #areas.mapped main {
+    display: grid;
+    grid-template-columns: repeat(11, 48px);
+    overflow-x: auto;
+    gap: 4px;
+  }
+  .home #finder #areas.mapped:before {
+    display: none;
+  }
+  .home #list article:not([hidden]) {
+    padding: 25px 0;
+  }
+  .home #list article p {
+    font-size: 15px;
+    line-height: 1.7;
+  }
+  .home #count {
+    font-size: 14px;
+    color: #526661;
+  }
+  @media (max-width: 920px) {
+    .workspace .split {
+      position: relative;
+      display: block;
+    }
+    .rail:not(.showMap) .atlas {
+      position: absolute;
+      top: 0;
+      visibility: hidden;
+      pointer-events: none;
+      z-index: -1;
+    }
+    .rail.showMap .matches {
+      display: none;
+    }
+    .rail.showMap .atlas {
+      top: auto;
+      position: relative;
+    }
+    .rail .atlas #map {
+      height: clamp(285px, calc(100dvh - 300px), 720px);
+    }
+    #mode {
+      display: block;
+      min-width: 74px;
+      border-radius: 24px;
+      border: 1px solid #adbfba;
+      font-size: 15px;
+      font-weight: 650;
+    }
+    .rail .workspace > .heading {
+      margin: 0 0 8px;
+    }
+    .rail .workspace .controls {
+      padding: 18px 0;
+      gap: 10px;
+    }
+    .rail .workspace #cards article[id] {
+      scroll-margin-top: 95px;
+    }
+    .rail .workspace #cards article[id]:has(.cover) {
+      grid-template-columns: clamp(90px, 24vw, 140px) minmax(0, 1fr) 48px;
+      column-gap: 12px;
+    }
+    .rail .workspace #cards article[id] .readSpot {
+      min-height: 88px;
+      gap: 6px;
+    }
+    .rail .workspace #cards article[id] .like {
+      margin-top: -7px;
+    }
+    .readSpot strong {
+      font-size: 17px;
+    }
+    .readSpot span {
+      font-size: 13px;
+    }
+    .rail .carriage .mast {
+      padding: 0 14px;
+      height: 66px;
+      gap: 2px;
+    }
+    .rail .carriage .menu a {
+      padding: 0 8px;
+      font-size: 14px;
+    }
+    .rail .carriage .brand {
+      font-size: 20px;
+    }
+    .rail .carriage #add {
+      font-size: 14px;
+    }
+  }
+  @media (max-width: 680px) {
+    .rail .workspace {
+      padding-inline: 18px;
+    }
+    .rail .carriage .brand {
+      font-size: 17px;
+    }
+    .rail .carriage .menu a {
+      font-size: 13px;
+      padding: 0 2px;
+      min-width: 43px;
+    }
+    .rail .workspace .controls #launch {
+      font-size: 15px;
+      padding: 14px 5px 14px 40px;
+      background-position: 12px center;
+    }
+    .rail .workspace .controls #refine {
+      padding: 0 12px;
+      font-size: 14px;
+      min-height: 52px;
+      height: 52px;
+    }
+    .rail .workspace .controls #refine:before {
+      display: none;
+    }
+    .rail .workspace #cards article[id] {
+      padding: 21px 0;
+    }
+    .rail .heading #title {
+      font-size: 20px;
+    }
+    .rail dialog#finder,
+    .home dialog#finder,
+    .rail dialog#spot,
+    .rail dialog#sheet {
+      width: 100%;
+      max-width: none;
+      margin: auto auto 0;
+      border-radius: 22px 22px 0 0;
+      padding: 0 20px max(22px, env(safe-area-inset-bottom));
+    }
+    #finder[open] {
+      height: 85dvh;
+    }
+    .home .console {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      position: relative;
+    }
+    .home .tuner {
+      display: block;
+      width: 100%;
+    }
+    .home .tuner #spin {
+      position: absolute;
+      bottom: -48px;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+    .home .vista {
+      padding-bottom: 54px;
+    }
+    .home .stub {
+      margin: 0 auto;
+      width: 100%;
+      min-height: 82px;
+    }
+    .home .lookup {
+      padding: 26px 0;
+    }
+    .home #list article:not([hidden]) {
+      padding: 20px 0;
+    }
+    .home .window {
+      height: clamp(270px, 38svh, 365px);
+    }
+  }
+  @media (max-width: 404px) {
+    .rail .carriage .brand {
+      font-size: 0;
+      min-width: 44px;
+    }
+    .rail .carriage .brand:before {
+      height: 32px;
+      width: 32px;
+    }
+    .rail .carriage .menu a {
+      min-width: 48px;
+      font-size: 14px;
+    }
+  }
+  @media (max-width: 355px) {
+    .rail .carriage .mast {
+      padding: 0 8px;
+    }
+    .rail .carriage .menu a {
+      min-width: 42px;
+    }
+    .rail .workspace {
+      padding-inline: 13px;
+    }
+    .rail .workspace .controls #launch {
+      font-size: 14px;
+    }
+  }
+}
+@media screen {
+  .rail .workspace .controls #launch {
+    display: block;
+    justify-content: start;
+    text-align: left;
+  }
+  #finder .sheetTop strong {
+    display: block;
+    color: var(--ink);
+    letter-spacing: 0;
+  }
+  #finder #find:focus-within,
+  #finder #search:focus-within {
+    outline: 2px solid #217064;
+    outline-offset: 1px;
+  }
+  #finder #find input:focus,
+  #finder #q:focus {
+    outline: 0;
+  }
+  #finder #regions,
+  #finder #prefList,
+  #railBox #companies,
+  #railBox #railPref,
+  #sheet #category {
+    font-size: 16px;
+    display: block;
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #c8d3cf;
+    border-radius: 10px;
+    background: white;
+    color: var(--ink);
+    margin: 10px 0;
+  }
+  #railBox #companies[hidden],
+  .home #finder #areas.mapped #prefList {
+    display: none;
+  }
+  #sheet #category {
+    margin-top: 0;
+  }
+  #sheet #filters {
+    grid-template-columns: 1fr 1fr;
+  }
+  #sheet #filters #key {
+    grid-column: 1/-1;
+    grid-row: 1;
+  }
+  #sheet #filters #kind {
+    grid-column: 1/-1;
+  }
+  #sheet #filters #cost {
+    display: none;
+  }
+  #finder #suggest button small {
+    font-size: 13px;
+  }
+  #finder #suggest button {
+    line-height: 1.5;
+    padding: 13px 5px;
+  }
+  #finder #suggest button small {
+    margin-top: 2px;
+  }
+  #finder #shortcuts button {
+    border: 0;
+    border-bottom: 1px solid #dae0de;
+    border-radius: 0;
+  }
+  #finder #shortcuts[hidden] {
+    display: none;
+  }
+  .home #finder #areas:not(.mapped) {
+    display: flex;
+    flex-direction: column;
+  }
+  .home #finder #areas aside {
+    order: 2;
+  }
+  .home #finder #areas {
+    margin: 0;
+  }
+  .home #finder #areas #switch {
+    border: 0;
+    border-bottom: 1px solid #dae0de;
+    border-radius: 0;
+    padding: 14px 4px;
+    font-size: 16px;
+    font-weight: 400;
+  }
+  .home #finder #areas #switch:hover {
+    box-shadow: none;
+  }
+  .rail .workspace #cards article[id] .readSpot {
+    cursor: pointer;
+  }
+  .rail .workspace #cards article[id] .readSpot span {
+    overflow-wrap: anywhere;
+  }
+  #spotBody .cover img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  #railBox #lineList {
+    display: block;
+  }
+  #railBox #lineList button {
+    display: flex;
+    width: 100%;
+    border: 0;
+    border-bottom: 1px solid #d6dfdb;
+    border-radius: 0;
+    padding: 14px;
+    font-size: 15px;
+  }
+  #railBox #lineList button:after {
+    content: "›";
+    margin-left: auto;
+  }
+  #railBox #stopGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  #railBox #stopGrid label {
+    margin: 0;
+  }
+  #railBox #railStops {
+    scroll-margin-top: 6px;
+  }
+  #sheet #localOptions select {
+    display: block;
+    width: 100%;
+    margin: 8px 0;
+  }
+  #sheet #localOptions {
+    line-height: 1.7;
+  }
+  .rail .workspace .controls #launch:focus-visible,
+  .home .openSearch:focus-visible {
+    outline: 3px solid #217064;
+  }
+  @media (max-width: 680px) {
+    .rail dialog#finder[open],
+    .home dialog#finder[open] {
+      height: 100dvh;
+      max-height: 100dvh;
+      border-radius: 0;
+      padding-top: env(safe-area-inset-top);
+    }
+    .rail .workspace .controls #launch {
+      font-size: 15px;
+    }
+    .rail .workspace .controls #refine {
+      white-space: nowrap;
+    }
+  }
+}
+@media screen {
+  #finder #shortcuts #clearQuery {
+    color: var(--red);
+    padding: 12px 0;
+    display: block;
+    width: 100%;
+    text-align: left;
+  }
+  #finder #shortcuts #clearQuery[hidden] {
+    display: none;
+  }
+  #spotBody .place {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  #spotBody .bookmark {
+    font-size: 15px;
+    flex-shrink: 0;
+    color: var(--red);
+  }
+  #sheet #budget,
+  #sheet #extra {
+    background: none;
+    border: 0;
+    border-bottom: 1px solid #d2d8d4;
+    margin: 0 0 10px;
+    border-radius: 0;
+  }
+  #sheet summary {
+    padding: 12px 0;
+    font-size: 15px;
+  }
+  #sheet #bands {
+    margin-bottom: 8px;
+  }
+  #sheet #bands button {
+    padding: 12px 4px;
+  }
+  #sheet #bands button:last-child {
+    border-bottom: 0;
+  }
+  #sheet .legend {
+    margin: 0;
+  }
+  #sheet #filters {
+    margin: 0 0 10px;
+  }
+  #finder .sheetTop {
+    position: relative;
+  }
+  #finder #regions {
+    margin: 4px 0;
+  }
+  #finder #search #q {
+    min-width: 0;
+  }
+  #finder #suggest button small {
+    color: #526662;
+  }
+  #finder #suggest button {
+    display: block;
+    min-width: 0;
+  }
+  @media (max-width: 410px) {
+    .rail .workspace #cards article[id]:has(.cover) {
+      column-gap: 10px;
+    }
+    .rail .workspace #cards article[id] .readSpot strong {
+      font-size: 17px;
+    }
+  }
+}
