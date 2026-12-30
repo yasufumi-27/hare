@@ -213,7 +213,8 @@ function selectPlace(index, animate = true) {
   drum.setAttribute("aria-valuetext", pref);
   if (animate && !reduced.matches) {
     document.dispatchEvent(new CustomEvent("journeychange", { detail: dir }));
-    document.querySelector(".stub").animate(
+    destination.getAnimations().forEach((animation) => animation.cancel());
+    destination.animate(
       [
         {
           transform: "perspective(550px) translateY(-12px) rotateX(-32deg)",
