@@ -131,10 +131,6 @@
   .home .pass .scenery {
     object-position: center;
   }
-  .home .pass .sceneryControls {
-    bottom: 0;
-    right: 4px;
-  }
   .home .booking .console {
     position: relative;
     padding: 12px 2px 0;

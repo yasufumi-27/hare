@@ -387,22 +387,20 @@ function startModel() {
   let season = -1,
     previous,
     blend = 0;
+  const carriage = document.querySelector(".carriage");
   function setSeason() {
-    const next = [...document.querySelectorAll("#nextScene i")].findIndex(
-      (dot) => dot.classList.contains("current"),
-    );
+    const next = Number(carriage.dataset.season || 0);
     if (next < 0 || season === next) return;
     previous = colors.array.slice();
     season = next;
     blend =
-      motion.matches || stopped() || !stage.classList.contains("ready") ? 1 : 0;
+      motion.matches || !stage.classList.contains("ready") ? 1 : 0;
     pink.color.set([0xffabc4, 0xf86c13, 0xffffff][season]);
     wake();
   }
-  new MutationObserver(setSeason).observe(
-    document.querySelector("#nextScene"),
-    { attributes: true, subtree: true, attributeFilter: ["class"] },
-  );
+  new MutationObserver(setSeason).observe(carriage, {
+    attributes: true, attributeFilter: ["data-season"],
+  });
   let yaw = 0,
     target = 0,
     phase = 0.23,
@@ -411,8 +409,6 @@ function startModel() {
     visible = true,
     boost = 0,
     request;
-  const play = document.querySelector("#playScene");
-  const stopped = () => play.classList.contains("paused");
   function animate(now) {
     request = 0;
     if (!visible || document.hidden || renderer.getContext().isContextLost())
@@ -424,7 +420,7 @@ function startModel() {
     }
     const delta = Math.min(0.06, Math.max(0, (now - last) / 1000));
     last = now;
-    const running = !stopped();
+    const running = !motion.matches;
     if (season >= 0 && previous) {
       blend = running ? Math.min(1, blend + delta / 0.95) : 1;
       const end = seasons[season];
@@ -485,10 +481,7 @@ function startModel() {
     visible = entries[0].isIntersecting;
     if (visible) wake();
   }).observe(stage);
-  new MutationObserver(wake).observe(play, {
-    attributes: true,
-    attributeFilter: ["class"],
-  });
+  motion.addEventListener("change", wake);
   document.addEventListener("visibilitychange", wake);
   let drag;
   canvas.onpointerdown = (e) => {
@@ -508,7 +501,7 @@ function startModel() {
     wake();
   };
   document.addEventListener("journeychange", (e) => {
-    if (motion.matches || stopped()) return;
+    if (motion.matches) return;
     target += e.detail * 0.23;
     boost = 1.75;
     wake();
