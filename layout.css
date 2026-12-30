@@ -1,0 +1,873 @@
+@media screen {
+  .rail .workspace,
+  .rail .mast {
+    max-width: 1560px;
+    padding-inline: clamp(18px, 3vw, 48px);
+  }
+  .rail .workspace {
+    padding-bottom: 68px;
+  }
+  .rail .mast {
+    height: 68px;
+  }
+  .rail .carriage {
+    border: 0;
+  }
+  .sr {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  .controls {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 20px 0 8px;
+  }
+  .controls #search,
+  .controls #regions,
+  .controls button {
+    border: 1px solid #b9c4c2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: white;
+    color: var(--ink);
+    border-radius: 9px;
+    padding: 0 16px;
+    min-height: 50px;
+    font-size: 15px;
+    font-weight: 600;
+    gap: 8px;
+    margin: 0;
+    white-space: nowrap;
+  }
+  .controls #search {
+    flex: 1;
+    min-width: 0;
+    padding: 0;
+    max-width: none;
+    z-index: 20;
+  }
+  .controls #regions {
+    font-size: 16px;
+    font-weight: 500;
+    padding: 0 10px;
+    min-width: 0;
+  }
+  .controls #browse:before,
+  .controls #refine:before {
+    content: "";
+    width: 20px;
+    height: 20px;
+    background: no-repeat center/contain;
+  }
+  .controls #browse:before {
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg' stroke='%23143439' fill='none' stroke-width='1.8'%3E%3Crect x='4' y='2' width='16' height='17' rx='4'/%3E%3Cpath d='M4 11H20M12 2v9M9 18l-4 5m10-5 4 5M7 15h2m6 0h2'/%3E%3C/svg%3E");
+  }
+  .controls #refine:before {
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg' stroke='%23143439' fill='none' stroke-width='1.8'%3E%3Cpath d='M1 7h6m5 0h11M1 17h11m5 0h6'/%3E%3Ccircle cx='9' cy='7' r='3'/%3E%3Ccircle cx='15' cy='17' r='3'/%3E%3C/svg%3E");
+  }
+  .controls #add {
+    background: var(--ink);
+    color: white;
+    border-color: var(--ink);
+  }
+  .workspace nav,
+  .home nav {
+    display: flex;
+    gap: 16px;
+    flex-wrap: nowrap;
+    border-bottom: 1px solid #c7cec9;
+    margin: 0 0 18px;
+  }
+  .workspace nav button,
+  .home #results nav button {
+    background: none;
+    flex: none;
+    border: 0;
+    border-radius: 0;
+    border-bottom: 3px solid transparent;
+    color: #536466;
+    padding: 8px;
+    font-size: 15px;
+    font-weight: 650;
+    box-shadow: none;
+  }
+  .workspace nav button.active,
+  .home #results nav button.on {
+    border-color: var(--red);
+    color: var(--red);
+  }
+  .workspace .split {
+    display: grid;
+    grid-template-columns: minmax(420px, 44%) 1fr;
+    gap: clamp(20px, 2.4vw, 40px);
+    align-items: start;
+  }
+  .atlas {
+    position: sticky;
+    top: 12px;
+    grid-column: 2;
+    grid-row: 1;
+    min-width: 0;
+    isolation: isolate;
+  }
+  .atlas #map {
+    border-radius: 16px;
+    height: clamp(380px, calc(100dvh - 312px), 950px);
+    min-height: 0;
+  }
+  .atlas .bar {
+    position: absolute;
+    z-index: 2;
+    top: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    gap: 0;
+    display: flex;
+    align-items: center;
+    background: white;
+    padding: 4px;
+    border-radius: 32px;
+    box-shadow: 0 3px 14px #0f2f3833;
+    margin: 0;
+  }
+  .atlas .bar button {
+    background: none;
+    min-width: 74px;
+    border: none;
+    white-space: nowrap;
+    border-radius: 24px;
+    padding: 6px 12px;
+  }
+  .atlas .bar button.active {
+    background: var(--ink);
+    color: white;
+  }
+  .atlas .legend {
+    margin: 4px 0;
+  }
+  #here {
+    display: flex;
+    align-items: center;
+    color: var(--ink);
+    font-size: 14px;
+  }
+  .atlas .leaflet-top.leaflet-left {
+    top: auto;
+    bottom: 24px;
+  }
+  .atlas .leaflet-control-zoom {
+    border: 0;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 1px 8px #18343526;
+  }
+  .matches {
+    min-width: 0;
+    grid-column: 1;
+    grid-row: 1;
+  }
+  .heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px;
+  }
+  .heading #title {
+    font-size: 21px;
+    margin: 0;
+    overflow-wrap: anywhere;
+  }
+  .heading #title span {
+    white-space: nowrap;
+  }
+  .heading #jump {
+    background: none;
+    width: auto;
+    margin: 0;
+    font-size: 13px;
+    color: var(--red);
+    white-space: nowrap;
+  }
+  #chosen:has(small) {
+    display: none;
+  }
+  .matches #chosen {
+    margin: 0;
+    gap: 5px;
+  }
+  .matches #chosen button {
+    background: none;
+    padding: 0 8px;
+    border: 0;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .matches #chosen:has(button:only-child) {
+    display: none;
+  }
+  .workspace #cards {
+    display: block;
+  }
+  .workspace #cards article {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+    gap: 0;
+    padding: 14px 0 8px;
+    border-top: 1px solid #c7cec9;
+    position: relative;
+  }
+  .workspace #cards article:has(.cover) {
+    grid-template-columns: clamp(118px, 11vw, 186px) minmax(0, 1fr);
+    column-gap: 16px;
+  }
+  .workspace #cards article .shopline {
+    display: contents;
+  }
+  .workspace #cards article .shopline .cover {
+    grid-column: 1;
+    grid-row: 1/4;
+    display: block;
+    width: 100%;
+    border-radius: 12px;
+    aspect-ratio: 1/1.12;
+    height: auto;
+    margin: 0;
+  }
+  .workspace #cards article .shopline .cover.missing {
+    display: grid;
+    background: #e5e9e6;
+  }
+  .workspace #cards article .meta {
+    grid-column: -2;
+    grid-row: 1;
+    min-height: 36px;
+    margin: 0 40px 0 0;
+    font-size: 13px;
+    color: #4c6263;
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+  .workspace #cards article .meta button {
+    position: absolute;
+    top: 10px;
+    right: 0;
+    font-size: 27px;
+  }
+  .workspace #cards article .meta b {
+    background: none;
+    color: #185959;
+    padding: 0 8px 0 0;
+    border-right: 1px solid #b2bdb8;
+    line-height: 1.25;
+  }
+  .workspace #cards article .shoptext {
+    grid-column: -2;
+    grid-row: 2;
+    display: block;
+  }
+  .workspace #cards article h3 {
+    margin: 3px 0 5px;
+    font-size: 20px;
+    font-family: inherit;
+    line-height: 1.4;
+  }
+  .workspace #cards article .shoptext p {
+    font-size: 14px;
+    line-height: 1.6;
+    color: #3f5053;
+    margin: 0;
+  }
+  .workspace #cards article .prices {
+    grid-column: -2;
+    grid-row: 3;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    font-size: 12px;
+    line-height: 1.55;
+    margin: 4px 0;
+    color: #4a605c;
+  }
+  .prices .money {
+    margin: 0;
+    color: var(--ink);
+  }
+  .workspace #cards article .prices button {
+    min-height: 48px;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    margin: 0 4px;
+  }
+  .workspace #cards article footer {
+    grid-column: 1/-1;
+    gap: 4px 12px;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .workspace #cards article footer a {
+    font-size: 13px;
+    background: none;
+    border: none;
+    color: #315354;
+    padding: 0;
+    margin: 0;
+  }
+  .workspace #cards article footer a:last-child {
+    background: #e2ebe6;
+    color: var(--ink);
+    border-radius: 9px;
+    padding: 8px 12px;
+    margin-left: auto;
+  }
+  .workspace #cards article footer a:hover {
+    text-decoration: underline;
+  }
+  #sheet {
+    width: min(510px, 100%);
+    padding: 0 22px;
+    max-height: 90dvh;
+    border-radius: 20px;
+    overscroll-behavior: contain;
+  }
+  .sheetTop {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    background: var(--paper);
+    padding: 8px 0;
+    z-index: 2;
+  }
+  .sheetTop strong {
+    font-size: 20px;
+  }
+  #sheet #filters {
+    display: grid;
+    gap: 12px;
+    grid-template-columns: 100%;
+    margin: 0 0 20px;
+  }
+  #sheet #filters :is(input, select) {
+    width: 100%;
+    border-radius: 10px;
+  }
+  #sheet #budget {
+    border: 0;
+    padding: 0;
+  }
+  #sheet #bands {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  #sheet #bands button {
+    background: transparent;
+    border: 0;
+    border-bottom: 1px solid #d2d8d4;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px;
+    color: var(--ink);
+    font-size: 15px;
+  }
+  #sheet #bands button:before {
+    content: "";
+    width: 19px;
+    height: 19px;
+    border-radius: 5px;
+    border: 1px solid #708986;
+  }
+  #sheet #bands button.active:before {
+    content: "✓";
+    color: white;
+    background: var(--ink);
+    line-height: 19px;
+  }
+  #sheet #bands button span {
+    margin-left: auto;
+  }
+  #sheet #bands button:disabled {
+    opacity: 0.55;
+  }
+  #showCount {
+    display: block;
+    position: sticky;
+    bottom: 0;
+    background: var(--ink);
+    color: white;
+    width: 100%;
+    border-radius: 12px;
+    font-weight: bold;
+    padding: 14px;
+    margin: 15px 0;
+    box-shadow: 0 16px var(--paper);
+  }
+  #sheet #near button {
+    width: auto;
+    display: inline-block;
+  }
+  #sheet #localOptions select {
+    width: auto;
+    display: inline;
+  }
+  .toTop {
+    display: block;
+    position: sticky;
+    bottom: 15px;
+    z-index: 4;
+    background: var(--ink);
+    padding: 12px 18px;
+    border-radius: 30px;
+    color: white;
+    width: max-content;
+    margin: 12px 0 12px auto;
+    font-size: 14px;
+  }
+  #prefList {
+    display: none;
+  }
+  .home #list {
+    display: block;
+  }
+  .home #list article:not([hidden]) {
+    display: grid;
+    grid-template-columns: 160px 1fr 140px;
+    align-items: center;
+    gap: 2px 24px;
+    padding: 18px 0;
+    border-color: #ced1ca;
+  }
+  .home #list article small {
+    grid-row: 1/3;
+    grid-column: 1;
+    letter-spacing: 0.03em;
+  }
+  .home #list article h2,
+  .home #list article p {
+    grid-column: 2;
+    margin: 0;
+  }
+  .home #list article a[target] {
+    grid-column: 3;
+    grid-row: 1/3;
+    place-self: center end;
+    background: none;
+    color: var(--ink);
+    margin: 0;
+    border: 1px solid #9aa9a5;
+    border-radius: 10px;
+    font-weight: 600;
+  }
+  .home #list article a.city {
+    grid-column: 2;
+    justify-self: start;
+    background: none;
+    color: var(--red);
+    padding-left: 0;
+  }
+  .home #list article a[target]:hover {
+    background: var(--ink);
+    color: white;
+  }
+  @media (max-width: 920px) {
+    .workspace .split {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+    .atlas,
+    .matches {
+      width: 100%;
+      position: relative;
+      top: auto;
+    }
+    .atlas #map {
+      height: clamp(215px, 34dvh, 335px);
+    }
+    .atlas .bar {
+      top: 8px;
+    }
+    .workspace #cards article:has(.cover) {
+      grid-template-columns: 26% minmax(0, 1fr);
+      gap: 0 12px;
+    }
+    .controls {
+      display: grid;
+      grid-template-columns: 1fr 1.1fr 1fr;
+      gap: 8px;
+      padding: 12px 0 6px;
+    }
+    .controls #search {
+      grid-column: 1/-1;
+      width: 100%;
+    }
+    .controls:has(#regions) #search {
+      grid-column: 2/-1;
+    }
+    .controls #regions,
+    .controls button {
+      padding: 0 5px;
+      min-width: 0;
+      font-size: 14px;
+      gap: 6px;
+    }
+    .controls #regions {
+      font-size: 16px;
+      text-overflow: ellipsis;
+    }
+    .controls #refine:before,
+    .controls #browse:before {
+      width: 17px;
+      height: 17px;
+    }
+    .controls #q {
+      padding: 0 8px;
+    }
+    .workspace nav {
+      margin-bottom: 12px;
+      justify-content: space-between;
+      gap: 0;
+    }
+    .workspace nav button {
+      font-size: 14px;
+      padding: 5px 4px;
+    }
+    .rail .mast {
+      height: 60px;
+    }
+    #sheet {
+      margin: auto auto 0;
+      border-radius: 20px 20px 0 0;
+      max-width: 100%;
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+    .home nav {
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+  }
+  @media (max-width: 680px) {
+    .rail .workspace {
+      padding-inline: 14px;
+    }
+    .rail .mast {
+      padding-inline: 10px;
+    }
+    #prefList {
+      display: block;
+      border: 1px solid #9caea8;
+      min-height: 52px;
+      border-radius: 10px;
+      padding: 0 12px;
+      width: 100%;
+      background: white;
+      color: var(--ink);
+      font-size: 16px;
+    }
+    .mapped #prefList {
+      display: none;
+    }
+    #switch {
+      border-radius: 9px;
+    }
+    .home #list article:not([hidden]) {
+      grid-template-columns: 1fr auto;
+      gap: 0 6px;
+      padding: 14px 0;
+    }
+    .home #list article small,
+    .home #list article h2 {
+      grid-column: 1;
+      grid-row: auto;
+    }
+    .home #list article p {
+      grid-column: 1/-1;
+      padding-top: 8px;
+    }
+    .home #list article a[target] {
+      grid-column: 2;
+      grid-row: 1/3;
+      font-size: 13px;
+      padding: 8px;
+    }
+    .home #list article a.city {
+      grid-column: 1/-1;
+    }
+    .home #results nav {
+      display: flex;
+      justify-content: space-between;
+      gap: 0;
+    }
+    .home #results nav button {
+      padding: 4px 1px;
+      font-size: 14px;
+      margin: 0;
+    }
+    #cards article .prices {
+      line-height: 1.4;
+    }
+    .workspace #cards article h3 {
+      font-size: 17px;
+    }
+    .workspace #cards article .meta {
+      font-size: 12px;
+    }
+    .workspace #cards article .shopline .cover {
+      aspect-ratio: 4/5;
+    }
+    .atlas .legend {
+      font-size: 11px;
+      gap: 2px;
+    }
+    .atlas .legend #here {
+      font-size: 13px;
+    }
+    .atlas .bar button {
+      min-width: 65px;
+      font-size: 13px;
+      padding: 4px 10px;
+    }
+    .matches .heading #title {
+      font-size: 18px;
+    }
+  }
+  @media (max-width: 420px) {
+    .controls #refine:before {
+      display: none;
+    }
+    .workspace nav button {
+      padding: 3px 0;
+      font-size: 13px;
+      min-width: 40px;
+    }
+    .workspace #cards article .prices {
+      grid-column: 1/-1;
+    }
+    .atlas .legend > span {
+      font-size: 10px;
+    }
+    .home #results nav button {
+      min-width: 36px;
+      font-size: 13px;
+    }
+  }
+  @media (max-width: 360px) {
+    .controls #browse:before {
+      display: none;
+    }
+    .workspace nav button {
+      font-size: 12px;
+      min-width: 34px;
+    }
+    .workspace #cards article footer {
+      gap: 3px 8px;
+    }
+  }
+}
+@media screen {
+  .rail .workspace nav button.active {
+    background: none;
+    color: #953922;
+  }
+  .workspace #chosen:has(button:only-child) {
+    display: flex;
+  }
+  #chosen button:only-child {
+    font-size: 13px;
+  }
+  .atlas .legend + div {
+    color: #445954;
+  }
+  .controls #add {
+    margin: 0;
+  }
+  .rail #regions {
+    width: auto;
+  }
+  .rail #sheet #reset {
+    font-weight: bold;
+    color: #983322;
+  }
+  .toTop {
+    position: static;
+  }
+  .rail .atlas .dot {
+    border: 2px solid white;
+  }
+  .rail .workspace .controls button:hover {
+    box-shadow: inset 0 0 0 1px #25444d;
+  }
+  .workspace .heading #title span {
+    color: #475b60;
+  }
+  body:has(dialog[open]) {
+    overflow: hidden;
+  }
+  .rail .workspace #cards article .shopline .cover img {
+    height: 100%;
+    object-fit: cover;
+  }
+  @media (max-width: 920px) {
+    .atlas #map {
+      height: clamp(220px, 29vh, 300px);
+    }
+    .controls #add {
+      justify-self: stretch;
+    }
+    .controls #regions {
+      width: 100%;
+      font-size: 14px;
+    }
+    .controls #regions:focus {
+      font-size: 16px;
+    }
+    .workspace .heading {
+      gap: 2px;
+    }
+    .rail .workspace nav button {
+      min-width: 42px;
+    }
+    .rail .workspace nav button.active {
+      background: none;
+    }
+    .rail .workspace .bar button {
+      min-width: 68px;
+    }
+  }
+  @media (max-width: 400px) {
+    .controls {
+      gap: 6px;
+      grid-template-columns: 1fr 1.15fr 0.83fr;
+    }
+    .controls #q::placeholder {
+      font-size: 13px;
+    }
+    .controls #regions {
+      padding: 0 2px;
+      font-size: 13px;
+    }
+    .workspace .controls button {
+      font-size: 13px;
+      padding: 0 3px;
+    }
+  }
+}
+@media screen {
+  .areaPin {
+    display: grid;
+    place-items: center;
+    background: #123c40;
+    color: white;
+    border: 2px solid white;
+    box-shadow: 0 1px 5px #14343959;
+    border-radius: 50%;
+    font: bold 14px system-ui;
+  }
+  .areaPin:hover {
+    background: var(--red);
+  }
+  #map .leaflet-tile-pane {
+    filter: saturate(0.63);
+  }
+  #map .hub {
+    border: 2px solid white;
+  }
+  .dock:not([hidden]) {
+    display: flex;
+    position: fixed;
+    bottom: max(14px, env(safe-area-inset-bottom));
+    left: 50%;
+    transform: translateX(-50%);
+    background: #123639;
+    color: white;
+    box-shadow: 0 3px 10px #10313138;
+    border-radius: 30px;
+    padding: 2px 12px;
+    z-index: 10;
+  }
+  .dock a,
+  .dock button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    min-width: 70px;
+    padding: 0 14px;
+    color: white;
+    font-size: 14px;
+    white-space: nowrap;
+  }
+  .dock a:hover,
+  .dock button:hover {
+    color: #ffdb96;
+  }
+  #cards article,
+  #map {
+    scroll-margin-bottom: 90px;
+  }
+  #conditions {
+    scroll-margin-top: 10px;
+  }
+  #sheet #localOptions a {
+    overflow-wrap: anywhere;
+  }
+}
+@media screen {
+  .rail .workspace #chosen:has(button:only-child) {
+    display: none;
+  }
+  .rail .workspace #chosen:has(button:only-child):has(+ #cards:empty) {
+    display: flex;
+  }
+  #cards article .prices button {
+    line-height: 1.4;
+  }
+  .rail #sheet #near button {
+    padding: 5px 9px;
+  }
+  .rail #sheet #stations button {
+    width: auto;
+  }
+  #sheet #bands button:focus-visible {
+    outline-offset: -3px;
+  }
+  .rail .carriage #saved {
+    border-radius: 24px;
+  }
+  #railBox #applyStops,
+  #railBox #lineQ,
+  #railBox #companies button,
+  #railBox #stopGrid label,
+  #railBox #lineList button,
+  #editor #submit {
+    border-radius: 10px;
+  }
+  #railBox[open],
+  #editor[open],
+  #viewer[open] {
+    border-radius: 18px;
+  }
+  @media (min-width: 921px) {
+    .dock:not([hidden]) {
+      left: auto;
+      right: 4vw;
+      transform: none;
+    }
+  }
+}
+@media screen {
+  #title .changeStop {
+    font: 13px system-ui;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    vertical-align: middle;
+  }
+}

@@ -6,7 +6,7 @@ const prefs = [...document.querySelectorAll("main button")].sort(
 const themes = [...document.querySelectorAll("nav button")];
 const count = document.querySelector("#count");
 const results = document.querySelector("#results");
-const groups = document.querySelector("#groups");
+const groups = document.querySelector("#prefList");
 let start = 0;
 for (const [label, end] of [
   ["北海道・東北", 7],
@@ -17,18 +17,19 @@ for (const [label, end] of [
   ["四国", 39],
   ["九州・沖縄", 47],
 ]) {
-  const group = document.createElement("details");
-  group.name = "region";
-  group.innerHTML = "<summary>" + label + "</summary><div></div>";
+  const group = document.createElement("optgroup");
+  group.label = label;
   for (const b of prefs.slice(start, end))
-    group.lastChild.append(b.cloneNode(true));
+    group.append(new Option(b.textContent, b.dataset.i));
   groups.append(group);
   start = end;
 }
-const buttons = [
-  ...document.querySelectorAll("main button,#groups button,nav button"),
-];
+groups.onchange = () => {
+  if (groups.value !== "") prefs[Number(groups.value)].click();
+};
+const buttons = [...document.querySelectorAll("main button,nav button")];
 function show(test, active) {
+  groups.value = active?.dataset.i ?? "";
   for (const b of buttons) {
     const on =
       b === active ||
@@ -123,7 +124,7 @@ function selectPlace(index, animate = true) {
   strip.textContent = pref;
   serial.textContent = String(cursor + 1).padStart(2, "0") + " / 47";
   destination.textContent = spot;
-  memo.textContent = item.querySelector("h2 + p").textContent;
+  memo.textContent = item.querySelector("p").textContent;
   go.href = item.querySelector("a[target]").href;
   go.setAttribute("aria-label", spot + "をGoogleマップで開く");
   drum.setAttribute("aria-valuenow", cursor + 1);
