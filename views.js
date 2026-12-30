@@ -51,13 +51,22 @@
         .textContent.split("/")
         .pop()
         .trim();
+      const label = card.querySelector("small");
+      const prefecture = label.textContent.split("　")[1];
+      const tag = document.createElement("span");
+      tag.className = "themeLabel";
+      tag.textContent = theme;
+      label.replaceChildren(prefecture + " ", tag);
       const name = card.querySelector("h2").textContent;
       const scenes = [
+        [/海浜公園|植物園/, "flower"],
+        [/河童橋|スカイウォーク|角島|鳴門/, "bridge"],
+        [/温泉|湯畑|海地獄/, "onsen"],
         [/水族館|シーワールド/, "water"],
         [/砂丘/, "sand"],
-        [/農場|海浜公園|植物園|成趣園/, "field"],
+        [/農場|成趣園/, "field"],
         [/運河|堀川|美観地区/, "canal"],
-        [/白良浜|角島|鳴門|桂浜|青島/, "sea"],
+        [/白良浜|桂浜|青島/, "sea"],
       ];
       card.dataset.theme =
         scenes.find(([pattern]) => pattern.test(name))?.[1] ||

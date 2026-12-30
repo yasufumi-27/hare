@@ -1,0 +1,411 @@
+@font-face {
+  font-family: "Zen Maru Gothic";
+  font-style: normal;
+  font-weight: 100 500;
+  font-display: swap;
+  src: url("fonts/Medium.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Zen Maru Gothic";
+  font-style: normal;
+  font-weight: 501 1000;
+  font-display: swap;
+  src: url("fonts/Bold.woff2") format("woff2");
+}
+:root {
+  --rounded:
+    "Zen Maru Gothic", "Hiragino Maru Gothic ProN", "Yu Gothic", system-ui,
+    sans-serif;
+  --serif: var(--rounded);
+}
+body:is(.home, .rail),
+body:is(.home, .rail)
+  :is(
+    button,
+    input,
+    textarea,
+    select,
+    option,
+    optgroup,
+    summary,
+    output,
+    h1,
+    h2,
+    h3,
+    small,
+    .brand,
+    .leaflet-container,
+    .leaflet-popup-content,
+    .leaflet-marker-icon
+  ) {
+  font-family: var(--rounded) !important;
+  font-synthesis: none;
+}
+@media screen {
+  .carriage .mast .brand {
+    letter-spacing: 0.02em;
+  }
+  .home .window h1 {
+    letter-spacing: 0.06em;
+  }
+  .home .window h1 span {
+    border-radius: 6px;
+  }
+  .home .wrap {
+    max-width: 1040px;
+  }
+  .home .lookup {
+    padding: 38px 0;
+  }
+  .home #results .spotHeading h2 {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: clamp(20px, 2vw, 27px);
+    letter-spacing: 0.03em;
+  }
+  .home #results .spotHeading h2:before {
+    content: "";
+    height: 30px;
+    width: 27px;
+    background: url(pin.svg) center/contain no-repeat;
+    margin: 0;
+  }
+  .home #results nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 8px;
+    border: 0;
+    margin: 22px 0 16px;
+  }
+  .home #results nav button {
+    background: #f1efe8;
+    color: #415c57;
+    border: 0;
+    border-radius: 28px;
+    padding: 0 22px;
+    font-size: 15px;
+    letter-spacing: 0.04em;
+    margin: 0;
+  }
+  .home #results nav button:last-child {
+    margin-left: auto;
+    background: #fbe5dc;
+    color: #933d2b;
+  }
+  .home #results nav button.on {
+    background: #20524d;
+    color: #fff;
+  }
+  .home #results nav button:hover {
+    box-shadow: inset 0 0 0 2px #6b9085;
+  }
+  .home #results #count {
+    margin: 18px 2px;
+    color: #576e67;
+  }
+  .home #list:not(.tiles) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+  .home #list article {
+    --tint: #e8f3ee;
+    --accent: #21615d;
+    --turn: -2deg;
+  }
+  .home
+    #list
+    article:is([data-theme="walk"], [data-theme="town"], [data-theme="sand"]) {
+    --tint: #fdf0e6;
+    --accent: #91452a;
+  }
+  .home
+    #list
+    article:is([data-theme="water"], [data-theme="sea"], [data-theme="canal"]) {
+    --tint: #e7f4f6;
+    --accent: #245972;
+  }
+  .home #list article:is([data-theme="field"], [data-theme="inside"]) {
+    --tint: #f8f2dc;
+    --accent: #725621;
+  }
+  .home #list article[data-theme="night"] {
+    --tint: #efedf8;
+    --accent: #534788;
+  }
+  .home #list article:nth-child(even) {
+    --turn: 2deg;
+  }
+  .home #list:not(.tiles) article:not([hidden]) {
+    display: grid;
+    grid-template-columns: clamp(150px, 18vw, 194px) minmax(0, 1fr) auto;
+    grid-template-rows: auto auto auto auto;
+    gap: 0 30px;
+    align-items: center;
+    border: 0;
+    border-radius: 28px;
+    background: var(--tint);
+    padding: 22px 32px 22px 24px;
+    margin: 0;
+    box-shadow: none;
+  }
+  .home #list:not(.tiles) article:before {
+    content: "";
+    grid-area: 1/1/5/2;
+    width: 100%;
+    box-sizing: border-box;
+    aspect-ratio: 1.35;
+    border: 6px solid #fffefb;
+    border-radius: 16px;
+    background: var(--art) center/cover no-repeat;
+    transform: rotate(var(--turn));
+    box-shadow: 0 3px 9px #253f3914;
+    transition: transform 0.25s ease;
+  }
+  .home #list:not(.tiles) article small {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    grid-area: 1/2;
+    color: var(--accent);
+    font-size: 14px;
+    letter-spacing: 0.04em;
+    align-self: end;
+  }
+  .home #list article .themeLabel {
+    display: inline-flex;
+    align-items: center;
+    font-weight: 700;
+    font-size: 13px;
+    color: var(--accent);
+    border-radius: 16px;
+    background: #ffffffa8;
+    padding: 3px 12px;
+  }
+  .home #list:not(.tiles) article h2 {
+    grid-area: 2/2;
+    align-self: center;
+    font-size: clamp(22px, 2.1vw, 28px);
+    line-height: 1.4;
+    letter-spacing: 0.02em;
+    margin: 5px 0;
+  }
+  .home #list:not(.tiles) article p {
+    grid-area: 3/2;
+    align-self: start;
+    color: #415957;
+    font-size: 16px;
+    line-height: 1.75;
+    margin: 0;
+    padding: 0;
+  }
+  .home #list:not(.tiles) article a[target] {
+    grid-area: 1/3/5/4;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 116px;
+    color: var(--accent);
+    background: #fffefa;
+    border: none;
+    border-radius: 30px;
+    font-size: 14px;
+    padding: 12px 16px;
+    white-space: nowrap;
+  }
+  .home #list:not(.tiles) article a.city {
+    grid-area: 4/2;
+    color: var(--accent);
+    font-size: 14px;
+    padding: 12px 0;
+  }
+  .home #list:not(.tiles) article a[target]:hover {
+    background: var(--accent);
+    color: white;
+  }
+  .home #list.tiles {
+    gap: 24px 18px;
+    align-items: stretch;
+  }
+  .home #list.tiles article:not([hidden]) {
+    background: var(--tint);
+    border-radius: 24px;
+    overflow: hidden;
+    padding: 0 17px 4px;
+  }
+  .home #list.tiles article:before {
+    width: calc(100% + 34px);
+    margin: 0 -17px 10px;
+    border-radius: 0;
+  }
+  .home #list.tiles article small {
+    border-radius: 18px;
+    padding: 4px 10px;
+    color: var(--accent);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .home #list.tiles article .themeLabel {
+    padding: 0;
+    background: none;
+    font-size: 12px;
+  }
+  .home #list.tiles article a[target] {
+    color: var(--accent);
+    margin-top: auto;
+  }
+  .home #list.tiles article p {
+    color: #415957;
+  }
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .home #list:not(.tiles) article:hover:before {
+      transform: rotate(0deg) scale(1.025);
+    }
+  }
+  @media (max-width: 840px) {
+    .home #results nav button {
+      padding: 0 16px;
+    }
+    .home #list:not(.tiles) article:not([hidden]) {
+      grid-template-columns: 132px minmax(0, 1fr) auto;
+      column-gap: 18px;
+      padding: 18px;
+    }
+    .home #list:not(.tiles) article:before {
+      aspect-ratio: 1.05;
+    }
+    .home #list:not(.tiles) article a[target] {
+      min-width: 0;
+    }
+  }
+  @media (max-width: 680px) {
+    .home .lookup {
+      padding: 26px 0;
+    }
+    .home #results .spotHeading h2 {
+      gap: 7px;
+    }
+    .home #results .spotHeading h2:before {
+      width: 22px;
+      height: 25px;
+    }
+    .home #results nav {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 7px;
+      margin: 15px 0 0;
+    }
+    .home #results nav button {
+      font-size: 14px;
+      padding: 0 4px;
+      min-width: 0;
+    }
+    .home #results nav button:last-child {
+      grid-column: span 2;
+      margin: 0;
+    }
+    .home #list:not(.tiles) {
+      gap: 14px;
+    }
+    .home #list:not(.tiles) article:not([hidden]) {
+      grid-template-columns: clamp(88px, 25vw, 126px) minmax(0, 1fr);
+      grid-template-rows: auto auto auto auto;
+      column-gap: 15px;
+      padding: 17px 16px 12px;
+      border-radius: 23px;
+    }
+    .home #list:not(.tiles) article:before {
+      grid-area: 1/1/3/2;
+      aspect-ratio: 1.12;
+      border-width: 4px;
+      border-radius: 12px;
+    }
+    .home #list:not(.tiles) article small {
+      gap: 6px;
+      font-size: 13px;
+    }
+    .home #list article .themeLabel {
+      font-size: 12px;
+      padding: 2px 9px;
+    }
+    .home #list:not(.tiles) article h2 {
+      font-size: 20px;
+      align-self: start;
+      line-height: 1.35;
+      margin: 5px 0 0;
+    }
+    .home #list:not(.tiles) article p {
+      grid-area: 3/1/4/3;
+      font-size: 15px;
+      margin: 13px 0 8px;
+    }
+    .home #list:not(.tiles) article a[target] {
+      grid-area: 4/2;
+      min-width: 112px;
+    }
+    .home #list:not(.tiles) article a.city {
+      grid-area: 4/1;
+      font-size: 13px;
+      white-space: nowrap;
+    }
+    .home #list.tiles {
+      gap: 14px 10px;
+    }
+    .home #list.tiles article:not([hidden]) {
+      border-radius: 18px;
+      padding: 0 12px 3px;
+    }
+    .home #list.tiles article:before {
+      width: calc(100% + 24px);
+      margin: 0 -12px 10px;
+    }
+    .home #list.tiles article .themeLabel {
+      padding: 0;
+    }
+  }
+  @media (max-width: 380px) {
+    .home #list:not(.tiles) article:not([hidden]) {
+      padding: 15px 13px 10px;
+      column-gap: 12px;
+    }
+    .home #list:not(.tiles) article h2 {
+      font-size: 18px;
+    }
+    .home #list:not(.tiles) article a.city {
+      white-space: normal;
+    }
+    .home #list.tiles article small {
+      font-size: 11px;
+      left: 5px;
+      padding: 4px 7px;
+    }
+  }
+}
+@media screen {
+  .home #list article[data-theme="flower"] {
+    --art: url(art/flower.svg);
+    --tint: #ebf1fd;
+    --accent: #455789;
+  }
+  .home #list article[data-theme="onsen"] {
+    --art: url(art/onsen.svg);
+    --tint: #fff1e9;
+    --accent: #91452a;
+  }
+  .home #list article[data-theme="bridge"] {
+    --art: url(art/bridge.svg);
+  }
+  .home #list article h2 {
+    text-wrap: balance;
+  }
+  .home #list article p {
+    text-wrap: pretty;
+  }
+  #spot .postcard[inert] .bookmark {
+    visibility: hidden;
+  }
+}

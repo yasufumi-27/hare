@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 210">
+<path fill="#c6e8ec" d="M0 0h240v210H0z"/>
+<circle fill="#fff3c4" cx="168" cy="62" r="33"/>
+<path fill="#fffef3" d="M0 57q22-25 37-12Q50 19 74 47q24-4 31 10z"/>
+<path fill="#79a785" d="M0 108q106-43 240 0v102H0"/>
+<path fill="#6ea2cd" d="M0 129q160-58 240-16v97H0"/>
+<path fill="#508197" d="M0 139q170 13 240-21v92H0"/>
+<path fill="#f2d9ac" d="M43 210q30-39 107-64t-13-46q106 14 48 47t-78 63z"/>
+<defs><g id="b"><circle cy="-6" r="6"/><circle cx="6" cy="-1" r="6"/><circle cx="-6" cy="-1" r="6"/><circle cx="-4" cy="6" r="6"/><circle cx="4" cy="6" r="6"/><circle fill="#fff9d4" r="4"/></g></defs>
+<g fill="#abd6f4"><use href="#b" x="19" y="181"/><use href="#b" x="64" y="154"/><use href="#b" x="187" y="184"/><use href="#b" x="222" y="149"/></g>
+<g fill="#e4ecff"><use href="#b" x="43" y="193"/><use href="#b" x="209" y="197"/><use href="#b" transform="translate(106 127) scale(.64)"/><use href="#b" transform="translate(26 134) scale(.62)"/></g>
+<g fill="none" stroke="#f5f0df" stroke-width="2" stroke-dasharray="2 9"><path d="M0 137q101-53 240-20M0 162l120-31m79 42 48-5"/></g>
+</svg>

@@ -317,3 +317,125 @@
 #spot .cardScroll .cover {
   touch-action: pan-y pinch-zoom;
 }
+
+/* Wide detail cards share the same scrollable content and swipe controls. */
+@media screen and (min-width: 900px) {
+  .rail #spot .deck {
+    width: min(86vw, 1030px);
+    height: min(67dvh, 550px, calc(100dvh - 154px));
+  }
+  #spot .postcard {
+    display: grid;
+    grid-template-columns: 54% minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) auto;
+    border-radius: 30px;
+    overflow: hidden;
+    --gutter: clamp(24px, 3vw, 42px);
+  }
+  #spot .postcard .cardScroll {
+    display: contents;
+  }
+  #spot .postcard .cardScroll :is(.cover, .scene) {
+    grid-area: 1/1/3/2;
+    height: 100%;
+    min-width: 0;
+    min-height: 0;
+    touch-action: pan-y pinch-zoom;
+  }
+  #spot .postcard .caption {
+    grid-area: 1/2;
+    padding: 4px var(--gutter) 10px;
+    margin-top: 62px;
+    min-height: 0;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    overscroll-behavior: contain;
+    display: flex;
+    flex-direction: column;
+    touch-action: pan-y pinch-zoom;
+  }
+  #spot .postcard .caption > * {
+    flex-shrink: 0;
+  }
+  #spot .postcard .place {
+    margin-top: auto;
+    font-size: 15px;
+    color: #447067;
+  }
+  #spot .postcard .prices {
+    margin-bottom: auto;
+    gap: 0 8px;
+  }
+  #spot .postcard h2 {
+    font-size: clamp(25px, 2.35vw, 32px);
+    line-height: 1.4;
+    margin: 8px 0 18px;
+  }
+  #spot .postcard p {
+    font-size: 17px;
+    line-height: 1.85;
+    margin: 0 0 18px;
+  }
+  #spot .postcard .money {
+    font-size: 17px;
+  }
+  #spot .postcard footer {
+    grid-area: 2/2;
+    padding: 0 var(--gutter) 30px;
+    gap: 6px 16px;
+    box-shadow: none;
+  }
+  #spot .postcard footer a {
+    font-size: 14px;
+  }
+  #spot .postcard footer a:last-child {
+    min-height: 54px;
+    border-radius: 18px;
+  }
+  .rail #spot #closeSpot {
+    background: #f1efe8;
+    box-shadow: none;
+    top: 12px;
+    right: 16px;
+  }
+  .rail #spot .postcard .bookmark {
+    top: 18px;
+    left: 18px;
+  }
+  #spot .postcard .cover span {
+    right: 20px;
+    bottom: 20px;
+  }
+  @media (max-height: 700px) {
+    .rail #spot .deck {
+      height: calc(100dvh - 144px);
+    }
+    #spot .postcard h2 {
+      font-size: 24px;
+      margin: 5px 0 9px;
+    }
+    #spot .postcard p {
+      font-size: 15px;
+      line-height: 1.6;
+      margin-bottom: 8px;
+    }
+    #spot .postcard footer {
+      padding-bottom: 16px;
+      gap: 0 12px;
+    }
+  }
+  @media (max-height: 520px) {
+    #spot .postcard {
+      grid-template-rows: auto 1fr;
+      overflow-y: auto;
+    }
+    #spot .postcard .cardScroll :is(.cover, .scene) {
+      position: sticky;
+      top: 0;
+      height: calc(100dvh - 144px);
+    }
+    #spot .postcard .caption {
+      overflow: visible;
+    }
+  }
+}

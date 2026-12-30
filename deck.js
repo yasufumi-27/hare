@@ -95,6 +95,7 @@ const openSpot = (() => {
         card.querySelector("h2").id = "spotName";
         card.scrollTop = 0;
         card.querySelector(".cardScroll").scrollTop = 0;
+        card.querySelector(".caption").scrollTop = 0;
       }
     });
     back.disabled = at === 0;
