@@ -1,5 +1,10 @@
 // Map data and tiles are separate from our own search and selection layers.
 function installBaseMap(map) {
+  if (typeof streets === "undefined" || typeof HareTile === "undefined")
+    return installFallbackMap(map);
+  streets.install(map);
+}
+function installFallbackMap(map) {
   L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
     attribution:
       '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',

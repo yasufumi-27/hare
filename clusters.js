@@ -52,7 +52,7 @@ function addAreaPin(map, layer, group) {
     title: label,
     icon: L.divIcon({
       className: "areaPin",
-      html: String(group.count),
+      html: "<span>" + group.count + "</span>",
       iconSize: [44, 44],
     }),
   }).addTo(layer);
@@ -64,6 +64,21 @@ function addAreaPin(map, layer, group) {
       animate: false,
     });
   });
+}
+
+// Line pictograms for food, coffee, leisure and cultural venues.
+function categorySymbol(category) {
+  const strokes = [
+    "M4 3v6q0 3 3 3t3-3V3M7 3v18M19 21V3c-3 1-5 6-5 11h5",
+    "M3 7h14v6a6 6 0 0 1-6 6H9a6 6 0 0 1-6-6ZM17 8h2a3 3 0 0 1 0 6h-2M3 21h15M7 2v2M12 2v2",
+    "M12 2l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1Z",
+    "M2 8l10-5 10 5H2ZM5 11v7M12 11v7M19 11v7M3 21h18",
+  ];
+  return (
+    '<svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="' +
+    strokes[category] +
+    '"/></svg>'
+  );
 }
 
 function previewPins(indices, label) {
@@ -128,6 +143,7 @@ function pins(rows) {
   ].join(":");
   if (drawn === key) return;
   drawn = key;
+  map.fire("spotschanged");
   hidePreview();
   layer.clearLayers();
   if (placeMode())
@@ -178,7 +194,7 @@ function pins(rows) {
             ? "駅周辺 " + items.length
             : items.length > 1
               ? items.length + "件"
-              : ["食", "茶", "遊", "観"][category]) +
+              : categorySymbol(category)) +
           "</span>",
         iconSize: [44, 44],
         iconAnchor: [22, 43],

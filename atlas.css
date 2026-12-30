@@ -8,7 +8,7 @@
     border-radius: 24px;
   }
   #map .leaflet-tile-pane {
-    filter: saturate(0.47) brightness(1.04);
+    filter: none;
   }
   .atlas .mapTools {
     position: absolute;
@@ -71,12 +71,22 @@
     user-select: none;
   }
   #map .areaPin {
-    background: #144240;
-    color: #ffefc9;
-    border: 2px solid #fffef3;
-    box-shadow:
-      0 0 0 5px #1a58542e,
-      0 3px 7px #132a2840;
+    border: 0;
+    box-shadow: none;
+    background: transparent;
+  }
+  #map .areaPin span {
+    display: grid;
+    place-items: center;
+    min-width: 35px;
+    height: 35px;
+    padding: 0 5px;
+    border-radius: 20px;
+    border: 2px solid #fff;
+    color: #fff;
+    background: #17635e;
+    box-shadow: 0 2px 5px #25373942;
+    font-size: 13px;
   }
   #map .spotFlag {
     display: grid;
@@ -84,10 +94,13 @@
   }
   #map .spotFlag span {
     position: relative;
-    background: #ac432b;
+    background: #d45240;
     color: white;
-    font: bold 14px/30px var(--rounded);
-    min-width: 32px;
+    display: grid;
+    place-items: center;
+    height: 30px;
+    font: bold 13px/26px var(--rounded);
+    min-width: 30px;
     padding: 0 5px;
     white-space: nowrap;
     text-align: center;
@@ -96,7 +109,7 @@
     box-shadow: 0 2px 6px #1c2b2840;
   }
   #map .stationFlag span {
-    background: #134440;
+    background: #17635e;
     font-size: 12px;
     padding: 0 9px;
   }
@@ -126,7 +139,7 @@
   #map .spotFlag.selected span::after {
     border-color: #123b38;
   }
-  #map .areaPin:hover,
+  #map .areaPin:hover span,
   #map .spotFlag:not(.selected):hover span {
     background: #80351f;
   }
@@ -210,4 +223,33 @@
       visibility: hidden;
     }
   }
+}
+#map .mapLabel,
+#picker .mapLabel {
+  text-align: center;
+  pointer-events: none;
+  white-space: nowrap;
+  color: #606d7c;
+  font: 500 12px/22px var(--rounded);
+  text-shadow:
+    1px 1px white,
+    1px -1px white,
+    -1px 1px white,
+    -1px -1px white,
+    0 0 4px white;
+}
+.mapLabel .cityName {
+  color: #37495d;
+  font-size: 15px;
+  font-weight: bold;
+}
+.mapLabel .stopName {
+  color: #365e99;
+  font-weight: bold;
+  font-size: 13px;
+}
+#map .leaflet-control-attribution,
+#picker .leaflet-control-attribution {
+  font: 10px/1.6 system-ui;
+  background: #ffffffdc;
 }
