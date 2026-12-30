@@ -69,34 +69,6 @@ function spotRow(index) {
     "</button></article>"
   );
 }
-function openSpot(index) {
-  const [i, c, n, t] = data[index];
-  $("spotName").textContent = n;
-  $("spotBody").innerHTML =
-    '<div class="place">' +
-    safe(st[i] + "駅　/　" + cats[c]) +
-    "</div>" +
-    cover(index) +
-    "<p>" +
-    safe(t) +
-    "</p>" +
-    more(index) +
-    detailsFor(index);
-  const bookmark = document.createElement("button");
-  bookmark.className = "bookmark";
-  const syncButton = () => {
-    bookmark.textContent = likes.has(n) ? "♥ 保存済み" : "♡ 保存";
-    bookmark.setAttribute("aria-pressed", likes.has(n));
-  };
-  syncButton();
-  bookmark.onclick = () => {
-    save(index);
-    syncButton();
-  };
-  $("spotBody").querySelector(".place").append(bookmark);
-  $("spot").showModal();
-  $("spot").scrollTop = 0;
-}
 function showFinder() {
   q.value = "";
   suggest.replaceChildren();
@@ -155,14 +127,16 @@ function searchOptions() {
   matches.slice(0, 2).forEach(addStation);
   add("「" + term + "」で全駅を検索", "", keyword);
   const key = norm(term.toLowerCase()),
-    seen = new Set();
+    seen = new Set(),
+    suggestions = [];
   for (let i = 0; i < data.length && seen.size < 3; i++) {
     const [stationIndex, , name] = data[i];
     if (seen.has(name) || !norm(name.toLowerCase()).includes(key)) continue;
     seen.add(name);
+    suggestions.push(i);
     add(name, st[stationIndex] + "駅", () => {
       $("finder").close();
-      openSpot(i);
+      openSpot(i, suggestions);
     });
   }
   if (matches.length > 2) {

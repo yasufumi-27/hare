@@ -1,0 +1,319 @@
+@media screen {
+  .rail dialog#spot {
+    --edge: max(20px, env(safe-area-inset-bottom), env(safe-area-inset-top));
+    --paper: #fffdf7;
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100dvh;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    overflow: hidden;
+    animation: none;
+  }
+  .rail dialog#spot[open] {
+    display: grid;
+    place-items: center;
+  }
+  #spot::backdrop {
+    background: rgba(8, 22, 25, 0.79);
+    backdrop-filter: blur(9px);
+    -webkit-backdrop-filter: blur(9px);
+  }
+  .deck {
+    width: min(88vw, 480px);
+    height: min(80dvh, calc(100dvh - 2 * var(--edge) - 94px), 720px);
+    position: relative;
+    transform: translateY(-19px);
+    isolation: isolate;
+  }
+  #stack,
+  .postcard {
+    position: absolute;
+    inset: 0;
+  }
+  #stack {
+    touch-action: pan-y pinch-zoom;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  .postcard {
+    background: var(--paper);
+    border-radius: 26px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 10px 35px #00111044;
+    transform-origin: 50% 52%;
+    z-index: 3;
+  }
+  .postcard[data-depth="1"] {
+    z-index: 2;
+    transform: translateY(-9px) rotate(4deg) scale(0.978);
+  }
+  .postcard[data-depth="2"] {
+    z-index: 1;
+    transform: translateY(-9px) rotate(-4deg) scale(0.978);
+  }
+  .postcard[inert] {
+    filter: brightness(0.82);
+    pointer-events: none;
+  }
+  .cardScroll {
+    overflow: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    flex: 1;
+    min-height: 0;
+  }
+  #spot .postcard .cardScroll :is(.cover, .scene) {
+    display: block;
+    position: relative;
+    width: 100%;
+    margin: 0;
+    height: clamp(184px, 37dvh, 348px);
+    aspect-ratio: auto;
+    border-radius: 0;
+    background: var(--art) center/cover #dce4df;
+  }
+  #spot .postcard .cardScroll .cover:not(.missing) {
+    background: #e2e9e3;
+  }
+  #spot .postcard .cover img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  #spot .postcard .cover span {
+    bottom: 12px;
+    right: 14px;
+    line-height: 28px;
+    width: 28px;
+    text-align: center;
+    padding: 0;
+    font-size: 17px;
+  }
+  #spot .postcard .cover.missing:before {
+    content: "写真の掲載元 ↗";
+    position: absolute;
+    bottom: 14px;
+    left: 14px;
+    background: #0c2628cc;
+    color: white;
+    padding: 4px 8px;
+    border-radius: 6px;
+  }
+  .rail #spot #closeSpot,
+  .rail #spot .postcard .bookmark {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    width: 48px;
+    height: 48px;
+    background: #fffffff2;
+    color: #123638;
+    padding: 0;
+    box-shadow: 0 2px 9px #152a3230;
+    z-index: 5;
+  }
+  .rail #spot .postcard .bookmark {
+    left: 12px;
+    right: auto;
+    font: 28px/1 system-ui;
+  }
+  .rail #spot .bookmark[aria-pressed="true"] {
+    color: #ba3b27;
+  }
+  #spot svg {
+    width: 24px;
+    height: 24px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  #spot .caption {
+    padding: 20px 23px 4px;
+    overflow-wrap: anywhere;
+  }
+  #spot .postcard .place {
+    display: block;
+    margin: 0;
+    color: #526762;
+    font-size: 14px;
+    line-height: 1.4;
+  }
+  #spot .postcard h2 {
+    font-size: clamp(21px, 5.6vw, 26px);
+    line-height: 1.37;
+    margin: 6px 0 12px;
+    letter-spacing: 0.01em;
+  }
+  #spot .postcard p {
+    font-size: 15px;
+    margin: 0 0 10px;
+    line-height: 1.7;
+  }
+  #spot .postcard .prices {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    color: #526762;
+    font-size: 13px;
+    gap: 0 10px;
+    margin-bottom: 0;
+  }
+  #spot .postcard .money {
+    font-weight: 700;
+    color: #143439;
+    font-size: 15px;
+    display: block;
+  }
+  #spot .postcard .prices button {
+    margin: 0;
+    min-height: 44px;
+    color: var(--red);
+    font-size: 14px !important;
+  }
+  #spot .postcard footer {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0 14px;
+    padding: 0 22px 19px;
+    box-shadow: 0 -8px 14px -12px #142e3022;
+  }
+  #spot .postcard footer a {
+    display: flex;
+    align-items: center;
+    min-height: 46px;
+    font-size: 13px;
+    color: #3e5955;
+    margin: 0;
+  }
+  #spot .postcard footer a:last-child {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    min-height: 50px;
+    border-radius: 14px;
+    background: var(--ink);
+    color: white;
+    font-size: 16px;
+  }
+  .pager {
+    position: absolute;
+    top: calc(100% + 10px);
+    left: 0;
+    right: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    color: white;
+  }
+  .pager output {
+    min-width: 86px;
+    font: 600 14px system-ui;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.07em;
+    text-align: center;
+  }
+  .rail #spot .pager button {
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    color: white;
+    width: 48px;
+    height: 48px;
+  }
+  .rail #spot .pager button:disabled {
+    opacity: 0.28;
+  }
+  .rail #spot .pager button:enabled:hover {
+    background: #ffffff21;
+  }
+  .rail #spot .pager button:focus-visible {
+    outline-color: white;
+  }
+  #spot button:focus:not(:focus-visible) {
+    outline: none;
+  }
+  @media (max-height: 740px) {
+    #spot .postcard .cardScroll :is(.cover, .scene) {
+      height: 32dvh;
+    }
+    #spot .caption {
+      padding: 15px 18px 0;
+    }
+    #spot .postcard h2 {
+      margin: 3px 0 7px;
+      font-size: 20px;
+    }
+    #spot .postcard footer {
+      padding: 0 16px 14px;
+      gap: 0 10px;
+    }
+    #spot .postcard p {
+      margin-bottom: 5px;
+      line-height: 1.55;
+    }
+  }
+  @media (max-height: 540px) {
+    .deck {
+      width: min(84vw, 510px);
+    }
+    .postcard {
+      overflow-y: auto;
+      overscroll-behavior: contain;
+    }
+    .cardScroll {
+      flex: none;
+      overflow: visible;
+    }
+    #spot .postcard .cardScroll :is(.cover, .scene) {
+      height: clamp(110px, 39dvh, 200px);
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    #spot[open]::backdrop {
+      animation: deckShade 0.28s ease-out;
+    }
+    #spot[open].leaving::backdrop {
+      animation: deckShade 0.2s ease-in reverse both;
+    }
+    #spot[open] .deck {
+      animation: deckIn 0.46s cubic-bezier(0.18, 0.86, 0.24, 1);
+    }
+    @keyframes deckIn {
+      from {
+        opacity: 0;
+        transform: translateY(36px) scale(0.87);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(-19px) scale(1);
+      }
+    }
+    @keyframes deckShade {
+      from {
+        background-color: transparent;
+      }
+    }
+  }
+}
+#spot #stack .postcard,
+#spot .cardScroll,
+#spot .cardScroll .cover {
+  touch-action: pan-y pinch-zoom;
+}
