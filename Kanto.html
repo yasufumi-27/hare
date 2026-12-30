@@ -743,10 +743,13 @@ article .shoptext{min-width:0;padding:0;background:none;color:inherit;isolation:
 <div class="split">
 <div class="atlas">
 <div class="bar"><button id="scope">選択駅</button><button id="area" aria-label="地図内">地図内</button><button id="every">全駅</button></div>
+<div class="mapStage">
 <div id="map"></div>
-<div class="mapActions"><button id="here">◎ 現在地</button><a id="googleMap" target="_blank" rel="noopener noreferrer">Google マップ ↗</a><button onclick="el('helpMap').showModal()">地図の見方</button></div>
+<iframe id="googleView" hidden title="Google マップ" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+</div>
+<div class="mapActions"><button id="here">◎ 現在地</button><button id="mapType" hidden></button><a id="googleMap" target="_blank" rel="noopener noreferrer">別窓で開く ↗</a><button onclick="el('helpMap').showModal()">地図の見方</button></div>
 <dialog id="helpMap" aria-label="地図の見方"><div class="sheetTop"><strong>地図の見方</strong><button onclick="el('helpMap').close()">閉じる ×</button></div>
-<p>青い点は選択駅、緑の点はスポット、赤い四角は駅ごとの件数です。</p><p>丸い数字を押すと拡大します。「地図内」を選ぶと、表示範囲にある候補だけを探せます。</p></dialog>
+<p>「駅ピン・範囲検索」で駅やスポットを表示できます。Google マップで動かした位置は引き継がれません。</p><p>青い点は選択駅、緑の点はスポット、赤い四角は駅ごとの件数です。</p><p>丸い数字を押すと拡大します。「地図内」を選ぶと、表示範囲にある候補だけを探せます。</p></dialog>
 </div><div class="matches">
 <div id="chosen"></div>
 <div id="cards"></div>

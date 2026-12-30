@@ -1,0 +1,43 @@
+name: Publish Hare
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.event.repository.private == false
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Prepare static files
+        env:
+          EMBED_KEY: ${{ secrets.HARE_MAPS_EMBED }}
+        run: |
+          mkdir public
+          git archive HEAD -- . ':!.github' | tar x -C public
+          python3 - <<'PY'
+          import os, re, pathlib
+          key = os.environ["EMBED_KEY"]
+          assert re.fullmatch(r"AIza[\w-]{35}", key)
+          js = pathlib.Path("public/basemap.js")
+          source = js.read_text()
+          assert 'const embedKey = "";' in source
+          js.write_text(source.replace('const embedKey = "";', f'const embedKey = "{key}";'))
+          PY
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: public
+      - id: publish
+        uses: actions/deploy-pages@v4
