@@ -171,8 +171,16 @@
     margin: 0;
     width: 100%;
     border-radius: 5px;
-    grid-template-columns: minmax(0, 1fr) 30%;
+    grid-template-columns: minmax(0, 1fr) 2px 30%;
     position: relative;
+  }
+  .home .booking .perforation {
+    display: block;
+    width: 2px;
+    height: 100%;
+    min-height: 0;
+    align-self: stretch;
+    pointer-events: none;
   }
   .home .booking #journey {
     padding: 12px 8px 12px 19px;
@@ -356,7 +364,7 @@
   }
   @media (max-width: 365px) {
     .home .booking .stub {
-      grid-template-columns: 1fr 88px;
+      grid-template-columns: 1fr 2px 88px;
     }
   }
   @media (prefers-reduced-motion: no-preference) {
