@@ -37,8 +37,15 @@ function spotRow(index) {
   return (
     '<article id="row' +
     index +
+    '" data-category="' +
+    c +
     '">' +
-    cover(index) +
+    (cover(index) ||
+      '<button class="artwork" aria-label="' +
+        safe(n) +
+        'の詳細" onclick="openSpot(' +
+        index +
+        ')"></button>') +
     '<button class="readSpot" aria-haspopup="dialog" onclick="openSpot(' +
     index +
     ')"><span>' +
