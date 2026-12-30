@@ -1821,3 +1821,86 @@
     font-size: 20px;
   }
 }
+
+@media screen {
+  .home .window {
+    overflow: hidden;
+  }
+  .window .scenery {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 52%;
+    opacity: 0;
+  }
+  .window .scenery.current {
+    opacity: 1;
+  }
+  @media (max-width: 790px) {
+    .window .scenery {
+      object-position: left 55%;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .window .scenery {
+      transition: opacity 1.2s ease-in-out;
+    }
+  }
+  .sceneryControls:not([hidden]) {
+    position: absolute;
+    bottom: 6px;
+    right: 12px;
+    display: flex;
+    align-items: center;
+    isolation: isolate;
+  }
+  .sceneryControls::before {
+    content: "";
+    position: absolute;
+    inset: 7px 4px;
+    z-index: -1;
+    border-radius: 20px;
+    background: #092828cc;
+  }
+  .home .sceneryControls button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    padding: 0;
+    width: 44px;
+    height: 44px;
+    background: transparent;
+    box-shadow: none;
+    color: #fff9e9;
+  }
+  .home #nextScene {
+    width: 58px;
+    padding-left: 12px;
+  }
+  #nextScene i {
+    width: 5px;
+    height: 5px;
+    background: #ffffff9c;
+    border-radius: 5px;
+  }
+  #nextScene .current {
+    width: 14px;
+    background: #ffda91;
+  }
+  #playScene::before {
+    content: "";
+    width: 3px;
+    height: 10px;
+    border-inline: 3px solid;
+  }
+  #playScene.paused::before {
+    width: 0;
+    height: 0;
+    border: 6px solid transparent;
+    border-left: 9px solid currentColor;
+    border-right: none;
+  }
+}

@@ -4,7 +4,15 @@
 </style><link rel="icon" href="pin.svg"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="layout.css"><link rel="stylesheet" href="focus.css"><link rel="stylesheet" href="views.css"><script defer src="views.js"></script><link rel="stylesheet" href="soft.css"><body class="home">
 <div class="carriage"><header class="mast"><a class="brand" href="index.html">ふたりの地図</a><div class="menu" role="navigation" aria-label="エリア"><a href="index.html" aria-current="page">全国</a><a href="Kanto.html">関東</a><a href="Tokyo.html">東京</a></div></header>
 <div class="vista">
-  <div class="window"><h1><span>次の休日、</span><span>ふたりでどこ行く？</span></h1></div>
+  <div class="window">
+    <img class="scenery" src="art/autumn.webp" alt="" fetchpriority="low">
+    <img class="scenery" src="art/winter.webp" alt="" fetchpriority="low">
+    <h1><span>次の休日、</span><span>ふたりでどこ行く？</span></h1>
+    <div class="sceneryControls" hidden>
+      <button id="nextScene" aria-label="次の風景へ"><i></i><i></i><i></i></button>
+      <button id="playScene" aria-label="風景の自動切り替えを停止"></button>
+    </div>
+  </div>
   <div class="console">
     <div class="tuner">
       <output hidden id="serial"></output>

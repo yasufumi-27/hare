@@ -263,3 +263,45 @@ document.querySelector("#finder").addEventListener("keydown", (event) => {
     event.currentTarget.close();
   }
 });
+
+// The coast is the permanent background, also shown when scripts are disabled.
+function setupScenery() {
+  const controls = document.querySelector(".sceneryControls");
+  const pictures = [null, ...document.querySelectorAll(".window .scenery")];
+  const names = ["海辺の桜", "紅葉の渓谷", "雪の温泉街"];
+  const next = document.querySelector("#nextScene");
+  const play = document.querySelector("#playScene");
+  let index = 0;
+  let paused = reduced.matches;
+  let timer;
+  function update() {
+    clearTimeout(timer);
+    pictures.forEach((picture, i) => {
+      picture?.classList.toggle("current", i === index);
+      next.children[i].classList.toggle("current", i === index);
+    });
+    next.setAttribute("aria-label", names[index] + "、次の風景へ");
+    play.classList.toggle("paused", paused);
+    play.setAttribute("aria-label", "風景の自動切り替えを" + (paused ? "再生" : "停止"));
+    if (!paused && !document.hidden) timer = setTimeout(advance, 6000);
+  }
+  function advance() {
+    do {
+      index = (index + 1) % pictures.length;
+    } while (index && !pictures[index].naturalWidth);
+    update();
+  }
+  next.onclick = advance;
+  play.onclick = () => {
+    paused = !paused;
+    update();
+  };
+  reduced.addEventListener("change", () => {
+    paused = reduced.matches;
+    update();
+  });
+  document.addEventListener("visibilitychange", update);
+  update();
+  controls.hidden = false;
+}
+setupScenery();
