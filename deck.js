@@ -91,11 +91,13 @@ const openSpot = (() => {
     return card;
   }
 
-  // Only the top card is interactive. Reuse the neighboring images during a swipe.
+  function neighbor(direction) {
+    return (at + direction + order.length) % order.length;
+  }
+
+  // Two results share one neighbor in both directions.
   function arrange(animate = false) {
-    const positions = [at, at + 1, at - 1, at + 2, at - 2]
-      .filter((p) => p >= 0 && p < order.length)
-      .slice(0, 3);
+    const positions = [...new Set([at, neighbor(1), neighbor(-1)])];
     for (const card of [...stack.children]) {
       if (!positions.includes(+card.dataset.pos)) card.remove();
       card.removeAttribute("id");
@@ -131,8 +133,15 @@ const openSpot = (() => {
         card.querySelector(".caption").scrollTop = 0;
       }
     });
-    back.disabled = at === 0;
-    next.disabled = at === order.length - 1;
+    back.disabled = next.disabled = order.length < 2;
+    back.setAttribute(
+      "aria-label",
+      at === 0 ? "最後のスポットへ" : "前のスポット",
+    );
+    next.setAttribute(
+      "aria-label",
+      at === order.length - 1 ? "最初のスポットへ" : "次のスポット",
+    );
     $("position").textContent = at + 1 + " / " + order.length;
     $("position").setAttribute(
       "aria-label",
@@ -147,7 +156,9 @@ const openSpot = (() => {
 
   function follow(dx) {
     const direction = dx < 0 ? 1 : -1;
-    const under = stack.querySelector('[data-pos="' + (at + direction) + '"]');
+    const under =
+      order.length > 1 &&
+      stack.querySelector('[data-pos="' + neighbor(direction) + '"]');
     if (!under) dx *= 0.16;
     const progress = Math.min(1, Math.abs(dx) / stack.clientWidth);
     current.style.transform =
@@ -177,17 +188,17 @@ const openSpot = (() => {
     clearTap();
     for (const card of stack.children)
       card.getAnimations().forEach((a) => a.finish());
-    if (at + direction < 0 || at + direction >= order.length) direction = 0;
+    if (order.length < 2) direction = 0;
     const id = ++animationId;
     moving = true;
     const outgoing = current;
     const incoming = stack.querySelector(
-      '[data-pos="' + (at + direction) + '"]',
+      '[data-pos="' + neighbor(direction) + '"]',
     );
     const finish = () => {
       if (id !== animationId) return;
       moving = false;
-      if (direction) at += direction;
+      if (direction) at = neighbor(direction);
       if (direction && outgoing.contains(document.activeElement))
         dismiss.focus({ preventScroll: true });
       if (direction) arrange(true);
