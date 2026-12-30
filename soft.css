@@ -409,3 +409,10 @@ body:is(.home, .rail)
     visibility: hidden;
   }
 }
+@media screen {
+  .home .listWindow {
+    overflow: hidden;
+    overflow: clip;
+    overflow-anchor: none;
+  }
+}

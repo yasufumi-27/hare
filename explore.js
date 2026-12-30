@@ -76,12 +76,40 @@ function showHints() {
   if (!found.length) hints.textContent = "該当するスポットがありません";
 }
 function reveal() {
+  results.style.removeProperty("min-height");
   document.querySelector("#finder").close();
 
   results.tabIndex = -1;
   results.focus({ preventScroll: true });
   results.scrollIntoView({ block: "start" });
 }
+const list = document.querySelector("#list");
+let slide;
+function switchTheme(button, test) {
+  const previous = themes.findIndex((theme) => theme.classList.contains("on"));
+  const selected = themes.indexOf(button);
+  // A short result (especially おまかせ) must still fill the current viewport.
+  const top = results.getBoundingClientRect().top;
+  results.style.minHeight = Math.ceil(window.innerHeight - top) + "px";
+  slide?.cancel();
+  show(test, button);
+  if (
+    reduced.matches ||
+    (previous === selected && button.textContent !== "おまかせ")
+  )
+    return;
+
+  const direction = selected < previous ? -1 : 1;
+  const offset = direction * Math.min(120, list.clientWidth * 0.24);
+  slide = list.animate(
+    [
+      { transform: `translateX(${offset}px)`, opacity: 0.15 },
+      { transform: "translateX(0)", opacity: 1 },
+    ],
+    { duration: 380, easing: "cubic-bezier(.18,.78,.22,1)" },
+  );
+}
+
 buttons.forEach(
   (b) =>
     (b.onclick = () => {
@@ -99,15 +127,16 @@ buttons.forEach(
       const t = b.textContent;
       const j =
         t === "おまかせ" ? Math.floor(Math.random() * cards.length) : id;
-      show(
-        (card, i) =>
-          j != null
-            ? i == j
-            : t === "全国" ||
-              card.querySelector("small").textContent.endsWith(t),
-        b,
-      );
-      reveal();
+      const test = (card, i) =>
+        j != null
+          ? i == j
+          : t === "全国" || card.querySelector("small").textContent.endsWith(t);
+      if (id == null) {
+        switchTheme(b, test);
+      } else {
+        show(test, b);
+        reveal();
+      }
     }),
 );
 q.oninput = showHints;
