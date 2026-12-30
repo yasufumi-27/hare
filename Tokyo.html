@@ -723,7 +723,7 @@ article .shoptext{min-width:0;padding:0;background:none;color:inherit;isolation:
 #localOptions{font-size:13px;padding:12px;border:1px solid #dfdfd1;background:#fff;border-radius:12px;margin-bottom:12px}#localOptions select{width:auto;padding:6px;font-size:13px}#localOptions a{color:#176451;text-decoration:underline}
 #suggest{z-index:15}#suggest button{font-size:13px}#suggest button small{display:block;letter-spacing:0;color:#51635c;font-weight:400}
 @media(max-width:470px){#railbody{padding:10px}#lineList,#stopGrid{grid-template-columns:1fr 1fr}#companies button{padding:6px 9px}#railBox{width:96vw;max-width:96vw}}
-</style><style>article .outs{display:flex;flex-wrap:wrap;gap:7px;margin:6px 0 16px}article .outs a{font-size:13px;background:#ebf4e9;border-radius:8px;border:0;padding:7px;margin:0}article .newhere{font-size:15px;margin:auto;color:#164d41;background:#ffddc9;padding:13px;border-radius:10px}</style><link rel="icon" href="pin.svg"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="layout.css"><link rel="stylesheet" href="focus.css"><link rel="stylesheet" href="views.css"><script defer src="views.js"></script><link rel="stylesheet" href="deck.css"><link rel="stylesheet" href="soft.css"><body class="rail">
+</style><style>article .outs{display:flex;flex-wrap:wrap;gap:7px;margin:6px 0 16px}article .outs a{font-size:13px;background:#ebf4e9;border-radius:8px;border:0;padding:7px;margin:0}article .newhere{font-size:15px;margin:auto;color:#164d41;background:#ffddc9;padding:13px;border-radius:10px}</style><link rel="icon" href="pin.svg"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="layout.css"><link rel="stylesheet" href="focus.css"><link rel="stylesheet" href="views.css"><script defer src="views.js"></script><link rel="stylesheet" href="deck.css"><link rel="stylesheet" href="soft.css"><link rel="stylesheet" href="atlas.css"><body class="rail">
 <div class="carriage"><header class="mast"><a class="brand" href="index.html">ふたりの地図</a><div class="menu" role="navigation" aria-label="エリア"><a href="index.html">全国</a><a href="Kanto.html">関東</a><a href="Tokyo.html" aria-current="page">東京</a></div><button id="saved" aria-label="保存した場所"></button><button id="add" aria-label="おすすめを投稿">＋ 投稿</button></header></div><main class="workspace">
 <h1 class="sr">東京のデートスポット</h1>
 <div id="conditions" class="controls">
@@ -742,14 +742,20 @@ article .shoptext{min-width:0;padding:0;background:none;color:inherit;isolation:
 <div id="status" role="status"></div>
 <div class="split">
 <div class="atlas">
-<div class="bar"><button id="scope">選択駅</button><button id="area" aria-label="地図内">地図内</button><button id="every">全駅</button></div>
 <div class="mapStage">
-<div id="map"></div>
-<iframe id="googleView" hidden title="Google マップ" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+<div id="map" aria-label="スポット検索地図"></div>
+<div id="trace" hidden></div>
+<div class="mapTools">
+<button id="area">この範囲で探す</button>
+<button id="lasso" aria-pressed="false"><svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 19C-5 9 12 -2 20 7S16 22 9 17S17 11 13 22"/></svg><span>囲む</span></button>
 </div>
-<div class="mapActions"><button id="here">◎ 現在地</button><button id="mapType" hidden></button><a id="googleMap" target="_blank" rel="noopener noreferrer">別窓で開く ↗</a><button onclick="el('helpMap').showModal()">地図の見方</button></div>
-<dialog id="helpMap" aria-label="地図の見方"><div class="sheetTop"><strong>地図の見方</strong><button onclick="el('helpMap').close()">閉じる ×</button></div>
-<p>「駅ピン・範囲検索」で駅やスポットを表示できます。Google マップで動かした位置は引き継がれません。</p><p>青い点は選択駅、緑の点はスポット、赤い四角は駅ごとの件数です。</p><p>丸い数字を押すと拡大します。「地図内」を選ぶと、表示範囲にある候補だけを探せます。</p></dialog>
+<button id="here" aria-label="現在地から探す"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2" fill="currentColor"/><path d="M12 1v4m0 14v4M1 12h4m14 0h4"/></svg></button>
+</div>
+<div class="mapActions"><button id="scope">選択駅</button><button id="every">全駅</button><a id="googleMap" target="_blank" rel="noopener noreferrer">Google マップ ↗</a></div>
+<div id="pinResults" hidden>
+<div><strong id="pinLabel"></strong><button id="dismissPin" aria-label="候補を閉じる">×</button></div>
+<div id="pinStrip"></div>
+</div>
 </div><div class="matches">
 <div id="chosen"></div>
 <div id="cards"></div>
@@ -771,7 +777,7 @@ article .shoptext{min-width:0;padding:0;background:none;color:inherit;isolation:
 
 
 <div id="near"></div></details>
-<button id="showCount" onclick="el('sheet').close();showList()"></button>
+<button id="showCount" onclick="el('sheet').close();if(!document.body.classList.contains('showMap'))showList()"></button>
 </dialog>
 <dialog id="spot" aria-labelledby="spotName">
   <div class="deck">
@@ -877,18 +883,19 @@ function makeMap(id){
 function init(){
  map=makeMap('map');layer=L.layerGroup().addTo(map)
  linkGoogleMap(map, $('googleMap'))
- map.on('moveend',()=>{if(range&&!fav)render()})
- map.on('zoomend',()=>{if(!range||fav)pins(lastRows)})
+ setupAtlas()
+ map.on('moveend',()=>{if(range&&!fav&&!boundary)render()})
+ map.on('zoomend',()=>{if(!range||fav||boundary)pins(lastRows)})
  $('stop').innerHTML=st.map((s,i)=>'<option value="'+i+'">'+s+'</option>').join('')
  $('type').innerHTML=cats.map((s,i)=>'<option value="'+i+'">'+s+'</option>').join('')
  $('price').innerHTML=$('cost').innerHTML.replace('予算すべて','指定しない')
  $('key').oninput=$('kind').onchange=$('cost').onchange=render
  $('every').onclick=()=>{fav=false;range=false;everywhere=true;map.fitBounds(locs,{animate:false});render()}
- $('area').onclick=()=>{everywhere=false;fav=false;range=true;render()}
+ $('area').onclick=searchOrList
  $('scope').onclick=viewSelection
  $('reset').onclick=()=>{currentBudget().clear();cat=-1;$('key').value=$('cost').value=$('kind').value='';render()}
  $('here').onclick=()=>{msg('現在地を確認中…');navigator.geolocation.getCurrentPosition(p=>{
- const ll=[p.coords.latitude,p.coords.longitude];everywhere=false;range=true;fav=false;msg('');if(place)place.remove();place=L.circleMarker(ll,{radius:6,color:'#2064c7',fillOpacity:1}).addTo(map);map.setView(ll,14,{animate:false});render()
+ clearBoundary();const ll=[p.coords.latitude,p.coords.longitude];everywhere=false;range=true;fav=false;msg('');if(place)place.remove();place=L.circleMarker(ll,{radius:6,color:'#2064c7',fillOpacity:1}).addTo(map);map.setView(ll,14,{animate:false});render()
  },()=>msg('現在地を取得できません。位置情報を許可するか、地図を動かしてください。'),{timeout:9000})}
  $('add').onclick=()=>{$('post').reset();$('warning').textContent='';$('picker').hidden=true;$('stop').value=st.map((s,i)=>i).sort((a,b)=>map.distance(map.getCenter(),locs[a])-map.distance(map.getCenter(),locs[b]))[0];if(!range)$('stop').value=station;$('type').value=Math.max(0,cat);$('notice').textContent=online?'投稿はすぐにこのサイトの利用者全員に表示されます。':'追加した内容はこのブラウザ内だけに保存されます。';$('editor').showModal()}
  $('close').onclick=()=>$('editor').close()
@@ -1102,23 +1109,6 @@ function filterRow(row){
  return (!k||(k==='個別ピンあり'?!!m[0]:k==='SNSで話題'?(!!f||row[5]===k):row[5]===k))&&norm((row[2]+row[3]+st[row[0]]).toLowerCase()).includes(v)
 }
 var lastRows=[]
-function pins(b){
- lastRows=b
- $('every').className=everywhere&&!fav?'active':''; $('area').className=range&&!fav?'active':'';$('scope').className=!range&&!fav&&!everywhere?'active':''
- let key=map.getZoom()+':'+b.map(r=>data.indexOf(r)).join(',')+':'+[...chosen].join('/')+range+fav+everywhere
- if(drawn===key)return;drawn=key;layer.clearLayers()
- if(placeMode())for(let j of chosen)L.circleMarker(locs[j],{radius:7,color:'white',weight:2,fillColor:'#315cb8',fillOpacity:1}).bindTooltip(st[j]+'駅').addTo(layer)
- let groups={}
- b.forEach(r=>{let i=data.indexOf(r),p=meta[i]?.[0],k=p?'p'+p:'s'+r[0];(groups[k]??={p:p||locs[r[0]],at:!p,items:[]}).items.push(i)})
- for(const group of visibleGroups(map,Object.values(groups))){
- if(group.bounds){addAreaPin(map,layer,group);continue}
- const {p,at,items}=group
- const count=items.length,sz=at?30:count>1?30:24
- let marker=L.marker(p,{title:at?st[data[items[0]][0]]+'駅周辺':data[items[0]][2],icon:L.divIcon({className:at?'hub':'dot',html:at?String(count):count>1?'＋':'',iconSize:[sz,sz]})}).addTo(layer)
- marker.bindPopup(()=>{let box=document.createElement('div');box.style.cssText='max-height:145px;overflow:auto';if(at)box.textContent=st[data[items[0]][0]]+'駅周辺（店舗位置未登録）'
- items.forEach(i=>{let x=document.createElement('button');x.style.cssText='display:block;padding:7px;text-align:left';x.textContent=data[i][2]+' ↓';x.onclick=()=>{showList(false);let a=$('row'+i);a.scrollIntoView({block:'center'});if(!matchMedia('(prefers-reduced-motion: reduce)').matches)a.animate([{background:'#ffe2c7'},{background:'white'}],1400)};box.append(x)});return box},{autoPan:false})
- }
-}
 function detailsFor(index){
  const [i,c,n,t,url,tag]=data[index],query=encodeURIComponent('東京都 '+n+(n.includes(st[i])?'':' '+st[i].split('〈')[0]+'駅'))
  return '<footer>'+sourceLink(index)+(url?'<a target="_blank" rel="noopener" href="'+url+'">'+tag+' ↗</a>':'')+'<a target="_blank" rel="noopener" href="https://www.google.com/search?q='+query+'+公式">詳細検索</a><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query='+query+'">Google マップで開く ↗</a></footer>'
@@ -1128,7 +1118,7 @@ function more(i){
  let budget=c||(b?$('cost').options[b].text:'予算未登録')
  return '<p class="prices">'+(distances.has(i)?'選択駅から約'+distances.get(i).toLocaleString()+' m　':'')+(id?'自分の投稿　':'')+(budget?'<strong class="money">'+(updates[i]?.[2]?'推定　':id?'投稿予算　':'参考　')+safe(budget)+'</strong>　':'')+(p?'<button style="font-size:13px" onclick="pointTo('+i+')">位置を表示</button>':'駅周辺の候補')+(id&&(!online||owners[id])?'　<button style="font-size:13px" onclick="removeSpot('+id+')">削除</button>':'')+'</p>'
 }
-function pointTo(i){$('spot').close();showMap();map.setView(meta[i][0],17,{animate:false});$('map').scrollIntoView({block:'center'})}
+function pointTo(i){$('spot').close();showMap();map.setView(meta[i][0],17,{animate:false});previewPins([i],data[i][2]);$('map').scrollIntoView({block:'center'})}
 
 function sync(i){if(!lines[line].includes(st[i]))line=lines.findIndex(x=>x.includes(st[i]))}
 function change(l){line=l;choose(lines[l].includes(st[station])?station:st.indexOf(lines[l][0]));el("all").open=true}
@@ -1136,14 +1126,15 @@ function choose(i){if(el('sheet').open)el('sheet').close();chosen=new Set([i]);s
 function save(i){const keyboard=document.activeElement?.classList.contains('like');let n=data[i][2];likes.has(n)?likes.delete(n):likes.add(n);try{localStorage.hare_tokyoLikes=JSON.stringify([...likes])}catch{alert('このブラウザでは今回のみ保存できます')}render();if(keyboard)$('row'+i)?.querySelector('.like')?.focus({preventScroll:true})}
 saved.onclick=()=>{showList();fav=!fav;cat=-1;suggest.innerHTML='';q.value='';el('all').open=false;render()}
 function render(){
+ if(!range)clearBoundary()
 saved.className=fav?'active':'';saved.textContent=fav?'♥':'♡';saved.setAttribute('aria-label','保存した場所 '+likes.size+'件')
 const route=lines[line],pos=route.indexOf(st[station])
 nearby();
 el('lineTitle').textContent=names[line]+'の'+route.length+'駅から選ぶ'
 el('stations').innerHTML=route.map((s)=>'<button class="'+(placeMode()&&chosen.has(st.indexOf(s))?'active':'')+'" onclick="choose('+st.indexOf(s)+')">'+s+'</button>').join('')
-let a=data.filter(([i,c,n],idx)=>fav?likes.has(n)&&data.findIndex(r=>r[2]===n)===idx:everywhere?true:range?map.getBounds().contains(meta[idx]?.[0]||locs[i]):chosen.has(i)||distances.has(idx)).filter(filterRow).sort((x,y)=>(distances.get(data.indexOf(x))??-1)-(distances.get(data.indexOf(y))??-1)||Number(y[5]==='自分の投稿')-Number(x[5]==='自分の投稿')||Number(data.indexOf(y)>=709&&!!features[data.indexOf(y)])-Number(data.indexOf(x)>=709&&!!features[data.indexOf(x)])||Number(!!features[data.indexOf(y)])-Number(!!features[data.indexOf(x)])||Number(y[5]==="SNSで話題"||y[5]==="デート口コミ")-Number(x[5]==="SNSで話題"||x[5]==="デート口コミ")),b=pricePanel(a.filter(x=>cat<0||x[1]==cat))
-localView(b);pins(b);el('near').innerHTML=fav||everywhere||range||chosen.size>1||[4,5,7,11,15,25,44,57,65,72,73,48].includes(line)?'':[pos-1,pos+1].map(p=>st.indexOf(route[line===0?(p+30)%30:p])).map((i,j)=>i<0?'':'<button onclick="choose('+i+')">'+(j?'':'← ')+st[i]+(j?' →':'')+'</button>').join('')
-el('title').innerHTML=(fav?'保存した場所':everywhere?'全651駅':range?'地図内の候補':pickedName())+'<span>'+b.length+'件</span>'
+let a=data.filter(([i,c,n],idx)=>fav?likes.has(n)&&data.findIndex(r=>r[2]===n)===idx:everywhere?true:range?inSearchArea(meta[idx]?.[0]||locs[i]):chosen.has(i)||distances.has(idx)).filter(filterRow).sort((x,y)=>(distances.get(data.indexOf(x))??-1)-(distances.get(data.indexOf(y))??-1)||Number(y[5]==='自分の投稿')-Number(x[5]==='自分の投稿')||Number(data.indexOf(y)>=709&&!!features[data.indexOf(y)])-Number(data.indexOf(x)>=709&&!!features[data.indexOf(x)])||Number(!!features[data.indexOf(y)])-Number(!!features[data.indexOf(x)])||Number(y[5]==="SNSで話題"||y[5]==="デート口コミ")-Number(x[5]==="SNSで話題"||x[5]==="デート口コミ")),b=pricePanel(a.filter(x=>cat<0||x[1]==cat))
+localView(b);if(range)$('chosen').replaceChildren();pins(b);el('near').innerHTML=fav||everywhere||range||chosen.size>1||[4,5,7,11,15,25,44,57,65,72,73,48].includes(line)?'':[pos-1,pos+1].map(p=>st.indexOf(route[line===0?(p+30)%30:p])).map((i,j)=>i<0?'':'<button onclick="choose('+i+')">'+(j?'':'← ')+st[i]+(j?' →':'')+'</button>').join('')
+el('title').innerHTML=(fav?'保存した場所':everywhere?'全651駅':range?(boundary?'囲んだエリア':'地図内の候補'):pickedName())+'<span>'+b.length+'件</span>'
 $('category').innerHTML=['カテゴリーすべて',...cats].map((s,i)=>'<option value="'+(i-1)+'" '+(i-1===cat?'selected':'')+'>'+s+'</option>').join('')
 firstPhotos=new Set(b.filter(x=>photos[data.indexOf(x)]).slice(0,6).map(x=>data.indexOf(x)))
 const photoCount=b.filter(x=>photos[data.indexOf(x)]).length
